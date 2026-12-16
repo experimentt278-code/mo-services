@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Portfolio page only.
+   ========================================================================== */
+
+/* ---- Hero -------------------------------------------------------------- */
+
+.hero {
+  padding-block: 44px 56px;
+}
+
+.hero__in {
+  display: grid;
+  gap: 34px;
+}
+
+.hero__title {
+  font-size: clamp(31px, 6.2vw, 58px);
+  margin-block: 14px 18px;
+  max-width: 20ch;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 26px;
+}
+
+.spec {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 22px 18px;
+}
+
+.spec__title {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-block-end: 12px;
+}
+
+html[lang="ar"] .spec__title {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.spec__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 9px;
+  border-block-end: 1px dashed var(--line-strong);
+  font-size: 15px;
+}
+
+.spec__list li:last-child {
+  border-block-end: 0;
+}
+
+.spec__v {
+  margin-inline-start: auto;
+  text-align: end;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.spec__list li > span:first-child {
+  color: var(--muted);
+}
+
+.spec__note {
+  margin-block-start: 14px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-block: 64px 78px;
+  }
+  .hero__in {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 56px;
+    align-items: start;
+  }
+}
+
+/* ---- Section sub ------------------------------------------------------- */
+
+.section__sub {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 60ch;
+}
+
+/* ---- Work cards -------------------------------------------------------- */
+
+.cards {
+  display: grid;
+  gap: 22px;
+}
+
+.card__link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card__link:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: 0 14px 30px -18px rgba(20, 32, 31, 0.45);
+}
+
+.card__shot {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-block-end: 1px solid var(--line);
+}
+
+.card__shot svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card__body {
+  display: block;
+  padding: 18px 20px 22px;
+}
+
+.card__tag {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-block-end: 8px;
+}
+
+html[lang="ar"] .card__tag {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.card__title {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-block-end: 8px;
+}
+
+html[lang="ar"] .card__title {
+  letter-spacing: 0;
+}
+
+.card__desc {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+}
+
+.card__cta {
+  display: inline-block;
+  margin-block-start: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+.card__cta::after {
+  content: " →";
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+html[dir="rtl"] .card__cta::after {
+  content: " ←";
+}
+
+.card__link:hover .card__cta::after {
+  transform: translateX(3px);
+}
+
+html[dir="rtl"] .card__link:hover .card__cta::after {
+  transform: translateX(-3px);
+}
+
+@media (min-width: 760px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* ---- Service rows ------------------------------------------------------ */
+
+.rows {
+  border-block-start: 1px solid var(--line-strong);
+}
+
+.row {
+  display: grid;
+  gap: 4px 20px;
+  padding-block: 20px;
+  border-block-end: 1px solid var(--line);
+}
+
+.row__n {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  padding-block-start: 4px;
+}
+
+.row h3 {
+  font-size: 19px;
+}
+
+.row p {
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  max-width: 62ch;
+}
+
+@media (min-width: 820px) {
+  .row {
+    grid-template-columns: 56px minmax(0, 300px) minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 22px;
+    align-items: start;
+  }
+  .row h3 {
+    font-size: 20px;
+  }
+}
+
+/* ---- Steps ------------------------------------------------------------- */
+
+.steps {
+  display: grid;
+  gap: 26px;
+  margin-block-end: 44px;
+}
+
+.steps li {
+  padding-block-start: 18px;
+  border-block-start: 2px solid var(--ink);
+}
+
+.steps__n {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  margin-block-end: 12px;
+}
+
+.steps h3 {
+  font-size: 19px;
+  margin-block-end: 8px;
+}
+
+.steps p {
+  color: var(--ink-soft);
+  font-size: 15.5px;
+}
+
+@media (min-width: 760px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+/* ---- Honesty note ------------------------------------------------------ */
+
+.note {
+  background: var(--warm);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  max-width: 760px;
+}
+
+.note h3 {
+  font-size: 17px;
+  margin-block-end: 8px;
+}
+
+.note p {
+  color: var(--ink-soft);
+  font-size: 15.5px;
+}
+
+/* ---- Contact ----------------------------------------------------------- */
+
+.section--contact {
+  background: var(--ink);
+  color: var(--paper);
+  border-block-start: 0;
+}
+
+.section--contact .num {
+  color: #7fd0b8;
+}
+
+.section--contact h2 {
+  font-size: clamp(25px, 4.4vw, 40px);
+  margin-block: 12px 16px;
+  max-width: 24ch;
+}
+
+.section--contact .lede {
+  color: rgba(246, 244, 239, 0.78);
+}
+
+.contact {
+  display: grid;
+  gap: 30px;
+}
+
+.contact__actions {
+  align-self: center;
+}
+
+.mailto {
+  display: block;
+  text-decoration: none;
+  color: var(--paper);
+  border: 1px solid rgba(246, 244, 239, 0.28);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  background: rgba(246, 244, 239, 0.05);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.mailto:hover {
+  background: rgba(246, 244, 239, 0.11);
+  border-color: rgba(246, 244, 239, 0.5);
+}
+
+.mailto__label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(246, 244, 239, 0.6);
+  margin-block-end: 6px;
+}
+
+html[lang="ar"] .mailto__label {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.mailto__value {
+  font-size: clamp(17px, 2.6vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+  direction: ltr;
+  display: block;
+  unicode-bidi: isolate;
+}
+
+.contact__meta {
+  margin-block-start: 12px;
+  font-size: 14px;
+  color: rgba(246, 244, 239, 0.62);
+}
+
+@media (min-width: 860px) {
+  .contact {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 48px;
+    align-items: center;
+  }
+}
