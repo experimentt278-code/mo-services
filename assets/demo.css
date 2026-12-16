@@ -1,0 +1,677 @@
+/* ==========================================================================
+   Concept demo pages. Each one carries its own theme via body[data-page].
+   ========================================================================== */
+
+/* ---- The honest label, on every demo -------------------------------- */
+
+.demo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #101010;
+  color: #f4f2ee;
+  font-size: 13px;
+}
+
+.demo-bar__in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  flex-wrap: wrap;
+}
+
+.demo-bar__tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: #f4f2ee;
+  color: #101010;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+html[lang="ar"] .demo-bar__tag {
+  font-family: var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.demo-bar__text {
+  margin-inline-end: auto;
+  color: rgba(244, 242, 238, 0.86);
+}
+
+.demo-bar a {
+  color: #f4f2ee;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.demo-bar .lang {
+  border-color: rgba(244, 242, 238, 0.35);
+  background: transparent;
+}
+
+.demo-bar .lang__btn {
+  color: rgba(244, 242, 238, 0.7);
+}
+
+.demo-bar .lang__btn[aria-pressed="true"] {
+  background: #f4f2ee;
+  color: #101010;
+}
+
+/* ---- Shared demo shell ----------------------------------------------- */
+
+body[data-page="dental"],
+body[data-page="hotel"],
+body[data-page="estate"] {
+  background: var(--d-bg);
+  color: var(--d-ink);
+}
+
+.d-wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.d-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.d-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 19px;
+  color: var(--d-ink);
+  text-decoration: none;
+  margin-inline-end: auto;
+}
+
+html[lang="ar"] .d-brand {
+  letter-spacing: 0;
+}
+
+.d-brand__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--d-accent);
+}
+
+.d-links {
+  display: none;
+  gap: 20px;
+  font-size: 14.5px;
+}
+
+.d-links a {
+  color: var(--d-ink);
+  text-decoration: none;
+  opacity: 0.78;
+}
+
+.d-links a:hover {
+  opacity: 1;
+}
+
+.d-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--d-accent);
+  color: var(--d-on-accent);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.d-cta:hover {
+  filter: brightness(1.06);
+}
+
+.d-cta--line {
+  background: transparent;
+  color: var(--d-ink);
+  border-color: var(--d-line-strong);
+}
+
+.d-hero {
+  padding-block: 40px 46px;
+  display: grid;
+  gap: 26px;
+}
+
+.d-hero h1 {
+  font-size: clamp(30px, 6vw, 52px);
+  margin-block: 10px 16px;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+
+html[lang="ar"] .d-hero h1 {
+  letter-spacing: 0;
+  max-width: 22ch;
+}
+
+.d-kicker {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--d-muted);
+}
+
+html[lang="ar"] .d-kicker {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.d-lede {
+  font-size: 17px;
+  color: var(--d-soft);
+  max-width: 52ch;
+}
+
+.d-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-start: 22px;
+}
+
+.d-section {
+  padding-block: 44px;
+  border-block-start: 1px solid var(--d-line);
+}
+
+.d-section__head {
+  margin-block-end: 24px;
+}
+
+.d-section__head h2 {
+  font-size: clamp(23px, 3.6vw, 32px);
+  margin-block-start: 6px;
+}
+
+.d-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.d-card {
+  background: var(--d-surface);
+  border: 1px solid var(--d-line);
+  border-radius: var(--d-radius);
+  padding: 20px;
+}
+
+.d-card h3 {
+  font-size: 17.5px;
+  margin-block-end: 6px;
+}
+
+.d-card p {
+  font-size: 15px;
+  color: var(--d-soft);
+}
+
+.d-card__num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--d-accent);
+  display: block;
+  margin-block-end: 10px;
+}
+
+/* form */
+
+.d-form {
+  display: grid;
+  gap: 12px;
+  background: var(--d-surface);
+  border: 1px solid var(--d-line);
+  border-radius: var(--d-radius);
+  padding: 20px;
+}
+
+.d-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--d-soft);
+}
+
+.d-form input,
+.d-form select,
+.d-form textarea {
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--d-line-strong);
+  background: var(--d-bg);
+  color: var(--d-ink);
+  width: 100%;
+}
+
+.d-form button {
+  margin-block-start: 4px;
+  justify-self: start;
+  background: var(--d-accent);
+  color: var(--d-on-accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.d-form button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.d-form .form__note {
+  font-size: 13.5px;
+  color: var(--d-soft);
+  background: var(--d-bg);
+  border: 1px dashed var(--d-line-strong);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.d-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 11px;
+  border-block-end: 1px solid var(--d-line);
+  font-size: 15px;
+}
+
+.d-row:last-child {
+  border-block-end: 0;
+}
+
+.d-row span:last-child {
+  font-weight: 600;
+}
+
+.d-foot {
+  padding-block: 26px 34px;
+  border-block-start: 1px solid var(--d-line);
+  font-size: 13.5px;
+  color: var(--d-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.d-foot a {
+  color: var(--d-ink);
+}
+
+@media (min-width: 760px) {
+  .d-links {
+    display: flex;
+  }
+  .d-hero {
+    padding-block: 56px 64px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 44px;
+  }
+  .d-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .d-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .d-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .d-section {
+    padding-block: 56px;
+  }
+}
+
+/* ==========================================================================
+   Theme 1 — dental clinic
+   ========================================================================== */
+
+body[data-page="dental"] {
+  --d-bg: #eef6f1;
+  --d-surface: #ffffff;
+  --d-ink: #0f2a24;
+  --d-soft: #3f5b53;
+  --d-muted: #6c857d;
+  --d-accent: #0e6b58;
+  --d-on-accent: #ffffff;
+  --d-line: rgba(15, 42, 36, 0.12);
+  --d-line-strong: rgba(15, 42, 36, 0.26);
+  --d-radius: 18px;
+}
+
+.dental-hero__panel {
+  background: linear-gradient(160deg, #ffffff 0%, #dbeee5 100%);
+  border: 1px solid var(--d-line);
+  border-radius: 22px;
+  padding: 22px;
+}
+
+.dental-hero__panel .d-row:last-child {
+  border-block-end: 0;
+}
+
+.dental-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #dbeee5;
+  display: grid;
+  place-items: center;
+  color: #0e6b58;
+  margin-block-end: 12px;
+}
+
+.dental-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.d-hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.d-hours th,
+.d-hours td {
+  text-align: start;
+  padding-block: 10px;
+  border-block-end: 1px solid var(--d-line);
+  font-weight: 400;
+}
+
+.d-hours td:last-child {
+  text-align: end;
+  font-weight: 600;
+}
+
+.d-hours tr:last-child th,
+.d-hours tr:last-child td {
+  border-block-end: 0;
+}
+
+/* ==========================================================================
+   Theme 2 — hotel
+   ========================================================================== */
+
+body[data-page="hotel"] {
+  --d-bg: #f6f0e6;
+  --d-surface: #fffdf9;
+  --d-ink: #0d2a3d;
+  --d-soft: #3d5464;
+  --d-muted: #6e8391;
+  --d-accent: #0f3d5c;
+  --d-on-accent: #f6f0e6;
+  --d-line: rgba(13, 42, 61, 0.14);
+  --d-line-strong: rgba(13, 42, 61, 0.3);
+  --d-radius: 6px;
+}
+
+body[data-page="hotel"] .d-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+html[lang="ar"] body[data-page="hotel"] .d-hero h1 {
+  font-family: var(--sans);
+  font-weight: 600;
+}
+
+body[data-page="hotel"] .d-hero {
+  background: #0f3d5c;
+  color: #f6f0e6;
+  padding-inline: 20px;
+  border-radius: 8px;
+  margin-block: 8px 0;
+  padding-block: 40px;
+}
+
+body[data-page="hotel"] .d-hero .d-lede,
+body[data-page="hotel"] .d-hero .d-kicker {
+  color: rgba(246, 240, 230, 0.78);
+}
+
+body[data-page="hotel"] .d-hero .d-cta--line {
+  color: #f6f0e6;
+  border-color: rgba(246, 240, 230, 0.5);
+}
+
+body[data-page="hotel"] .d-cta {
+  background: #c8963e;
+  color: #20160a;
+}
+
+.hotel-hero__card {
+  background: rgba(246, 240, 230, 0.1);
+  border: 1px solid rgba(246, 240, 230, 0.28);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+.hotel-hero__card .d-row {
+  border-block-end-color: rgba(246, 240, 230, 0.18);
+  color: #f6f0e6;
+}
+
+.hotel-room {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--d-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--d-surface);
+}
+
+.hotel-room__art {
+  aspect-ratio: 16 / 10;
+  background: #d9e6ee;
+  position: relative;
+}
+
+.hotel-room__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hotel-room__body {
+  padding: 18px 20px 20px;
+}
+
+.hotel-room__body h3 {
+  font-size: 18px;
+  margin-block-end: 6px;
+}
+
+.hotel-room__body p {
+  font-size: 14.5px;
+  color: var(--d-soft);
+  margin-block-end: 12px;
+}
+
+.hotel-rate {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--d-muted);
+  border-block-start: 1px solid var(--d-line);
+  padding-block-start: 12px;
+}
+
+.hotel-rate strong {
+  font-size: 19px;
+  color: var(--d-ink);
+}
+
+.hotel-amen {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hotel-amen li {
+  font-size: 14.5px;
+  color: var(--d-soft);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.hotel-amen li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c8963e;
+  flex: none;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Theme 3 — real estate
+   ========================================================================== */
+
+body[data-page="estate"] {
+  --d-bg: #faf7f3;
+  --d-surface: #ffffff;
+  --d-ink: #241d1a;
+  --d-soft: #514440;
+  --d-muted: #7d6d67;
+  --d-accent: #b4552d;
+  --d-on-accent: #ffffff;
+  --d-line: rgba(36, 29, 26, 0.14);
+  --d-line-strong: rgba(36, 29, 26, 0.3);
+  --d-radius: 2px;
+}
+
+body[data-page="estate"] .d-hero h1 {
+  letter-spacing: -0.035em;
+}
+
+.estate-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 20px;
+}
+
+.estate-chips span {
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid var(--d-line-strong);
+  border-radius: 999px;
+  color: var(--d-soft);
+}
+
+.estate-chips span[data-on="1"] {
+  background: var(--d-ink);
+  color: #faf7f3;
+  border-color: var(--d-ink);
+}
+
+.estate-listing {
+  border: 1px solid var(--d-line);
+  background: var(--d-surface);
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+}
+
+.estate-listing__art {
+  aspect-ratio: 16 / 11;
+  background: #f0e7de;
+}
+
+.estate-listing__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.estate-listing__body {
+  padding: 18px 20px 20px;
+}
+
+.estate-listing__body h3 {
+  font-size: 18px;
+  margin-block-end: 4px;
+}
+
+.estate-listing__where {
+  font-size: 13.5px;
+  color: var(--d-muted);
+  margin-block-end: 12px;
+}
+
+.estate-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13.5px;
+  color: var(--d-soft);
+  border-block: 1px solid var(--d-line);
+  padding-block: 10px;
+  margin-block-end: 12px;
+}
+
+.estate-price {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.estate-price small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--d-muted);
+  display: block;
+  letter-spacing: 0;
+}
+
+.estate-stat {
+  display: grid;
+  gap: 4px;
+}
+
+.estate-stat strong {
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+
+.estate-stat span {
+  font-size: 13.5px;
+  color: var(--d-muted);
+}
