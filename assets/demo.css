@@ -853,6 +853,12 @@ html[lang="ar"] .trade-table thead th {
   .trade-table thead {
     display: none;
   }
+  .trade-table caption {
+    display: block;
+    width: auto;
+    text-align: start;
+    padding: 0 2px 10px;
+  }
   .trade-table tr {
     border: 1px solid var(--d-line);
     border-radius: 8px;
