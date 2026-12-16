@@ -198,13 +198,14 @@ html[lang="ar"] .card__title {
 }
 
 .card__cta::after {
-  content: " →";
+  content: "→";
+  margin-inline-start: 6px;
   display: inline-block;
   transition: transform 0.2s ease;
 }
 
 html[dir="rtl"] .card__cta::after {
-  content: " ←";
+  content: "←";
 }
 
 .card__link:hover .card__cta::after {
