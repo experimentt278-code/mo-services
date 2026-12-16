@@ -11,38 +11,44 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
 [lang="ar"],.ar{font-family:"Noto Kufi Arabic","Public Sans",sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
 .ribbon{background:#0d241f;color:#cfeee8;font-size:12px;padding:7px 16px;text-align:center}
 .ribbon b{color:var(--mint)}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0 38px;color:#5d8b83;font-size:12px}
+footer p{margin:0 0 5px}
+.dot{width:10px;height:10px;border-radius:50%;background:#3ee0b0;box-shadow:0 0 0 4px rgba(62,224,176,.18);flex:0 0 auto}
+.k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5d8b83;font-weight:800;margin:0 0 2px}
+.ar .k{text-transform:none;letter-spacing:0}
+.v{margin:0;font-size:14px;font-weight:600}
+.v a{color:inherit;text-decoration:none;border-bottom:1px solid var(--mint)}
+.v small{display:block;font-weight:400;font-size:12px;color:var(--ink2);margin-top:2px}
+</style>
+<style>
 header{padding:14px 0}
 .brand{display:flex;align-items:center;gap:12px}
 .mark{width:40px;height:40px;border-radius:11px;background:var(--mint);display:grid;place-items:center;font-weight:800;font-size:14px}
 .names strong{display:block;font-size:15.5px;font-weight:800;line-height:1.2}
 .names span{font-size:12px;color:var(--ink2)}
-/* C: the action comes first */
 .action{background:var(--mint);border-radius:20px;padding:20px 16px;margin:6px 0 0}
 .action .kicker{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#0e3a32;margin:0 0 6px}
-.action h1{font-size:clamp(24px,6vw,34px);line-height:1.12;margin:0 0 4px;letter-spacing:-.015em;max-width:20ch}
+.action h1{font-size:clamp(23px,5.8vw,33px);line-height:1.12;margin:0 0 4px;letter-spacing:-.015em;max-width:22ch}
 .action h1 .ar{display:block;font-size:.72em;font-weight:700;margin-top:6px}
-.action .sub{font-size:13.5px;color:#12443a;margin:8px 0 16px;max-width:46ch}
+.action .sub{font-size:13.5px;color:#12443a;margin:8px 0 16px;max-width:48ch}
 .action .sub .ar{display:block;margin-top:4px;font-size:12.5px}
 .btns{display:grid;gap:9px}
-@media(min-width:640px){.btns{grid-template-columns:1.2fr 1fr 1fr}}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:13px;text-decoration:none;font-weight:800;font-size:15px;padding:0 14px;text-align:center}
+@media(min-width:680px){.btns{grid-template-columns:1.2fr 1fr 1fr}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:13px;text-decoration:none;font-weight:800;font-size:14.5px;padding:0 12px;text-align:center}
 .btn.main{background:var(--ink);color:#eafffb}
 .btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
-.btn .num{font-variant-numeric:tabular-nums;letter-spacing:.01em}
-/* hours directly under the actions */
-.hoursline{display:flex;align-items:center;gap:9px;margin:16px 0 0;font-weight:800;font-size:15px;color:#0e3a32}
-.dot{width:9px;height:9px;border-radius:50%;background:#0b8f6f;box-shadow:0 0 0 4px rgba(11,143,111,.18);flex:0 0 auto}
-.hoursline .ar{font-weight:700;font-size:13px}
+.hoursline{display:flex;gap:9px;align-items:flex-start;margin:16px 0 0;font-weight:800;font-size:14.5px;color:#0e3a32}
+.hoursline small{display:block;font-weight:600;font-size:12px;color:#1d5a4e;margin-top:3px}
+.hoursline .ar{font-weight:700;font-size:12.5px}
 .detail{margin:14px 0 0;background:rgba(255,255,255,.72);border:1px solid rgba(19,48,43,.12);border-radius:14px;padding:12px 14px}
-.detail .pair{display:grid;gap:8px}
+.detail .pair{display:grid;gap:10px}
 @media(min-width:640px){.detail .pair{grid-template-columns:1fr 1fr}}
-.detail .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#2c6d61;font-weight:800;margin:0 0 1px}
-.detail .ar .k{text-transform:none;letter-spacing:0}
+.detail .k{color:#2c6d61}
 .detail p{margin:0;font-size:13.5px;font-weight:600}
-.steps{margin:28px 0 0}
+.steps{margin:26px 0 0}
 .steps h2{font-size:16px;margin:0 0 10px}
 .steps h2 .ar{display:block;font-size:12.5px;color:var(--ink2);font-weight:600}
 ol.step{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
@@ -52,62 +58,44 @@ ol.step li:before{content:counter(s);position:absolute;left:12px;top:13px;width:
 ol.step b{display:block;font-size:14px}
 ol.step span{font-size:12.5px;color:var(--ink2)}
 ol.step .ar{display:block;margin-top:4px;font-size:12.5px;color:var(--ink2)}
-footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0 38px;color:#5d8b83;font-size:12px}
-footer p{margin:0 0 5px}
-</style>
-</head>
+</style></head>
 <body>
 <div class="ribbon">معاينة مقترحة · Aperçu proposé — <b>maquette / نموذج</b> — غير رسمي · non officiel</div>
 
 <header class="wrap">
   <div class="brand">
     <div class="mark">BL</div>
-    <div class="names">
-      <strong>Laboratoire BIOLAB</strong>
-      <span class="ar" dir="rtl" lang="ar">مختبر بيولاب للتحاليل الطبية</span>
-    </div>
+    <div class="names"><strong>Laboratoire BIOLAB</strong><span class="ar" dir="rtl" lang="ar">مختبر بيولاب للتحاليل الطبية</span></div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="action">
-    <p class="kicker">Analyses médicales · Rabat Agdal</p>
+    <p class="kicker">Analyses médicales · Rabat</p>
     <h1>Appelez, on vous dit quoi faire.
       <span class="ar" dir="rtl" lang="ar">اتصلوا بنا، ونقول لكم ما يجب عمله.</span>
     </h1>
-    <p class="sub">Ouvert jour et nuit. Prélèvement au laboratoire ou à domicile, résultats validés par nos biologistes.
-      <span class="ar" dir="rtl" lang="ar">مفتوح ليلاً ونهاراً. سحب العينات في المختبر أو في المنزل، ونتائج مصادق عليها من أطبائنا.</span>
+    <p class="sub">Prélèvement au laboratoire ou à domicile, résultats validés par nos biologistes. Pour un prélèvement la nuit ou un jour férié, l'accueil 24h/24 est au Laboratoire IBNSINA.
+      <span class="ar" dir="rtl" lang="ar">سحب العينات في المختبر أو في المنزل، ونتائج مصادق عليها من أطبائنا. لسحب العينات ليلاً أو في يوم عطلة، الاستقبال 24 ساعة في مختبر ابن سينا.</span>
     </p>
-
     <div class="btns">
-      <a class="btn main" href="tel:+212537720835">Appeler le laboratoire · اتصل بالمختبر</a>
-      <a class="btn alt" href="tel:+212666101012">Urgences 24h/24</a>
+      <a class="btn main" href="tel:+212537720835">Appeler BIOLAB · اتصل ببيولاب</a>
+      <a class="btn alt" href="tel:+212537681838">IBNSINA 24h/24</a>
       <a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Beyrouth+immeuble+Essada+Rabat" target="_blank" rel="noopener">Itinéraire · الاتجاهات</a>
     </div>
-
     <div class="hoursline">
-      <span class="dot"></span>
-      <span>Ouvert 24h/24, 7j/7 <span class="ar" dir="rtl" lang="ar">— مفتوح 24 ساعة على 24، طوال الأسبوع</span></span>
+      <span class="dot" style="margin-top:5px"></span>
+      <span>Accueil 24h/24, 7j/7 — Laboratoire IBNSINA, 39 avenue Ibn Sina, Agdal
+        <small>Horaires d'ouverture de BIOLAB (Rue Beyrouth) à confirmer par téléphone.</small>
+        <span class="ar" dir="rtl" lang="ar">استقبال 24 ساعة على 24 — مختبر ابن سينا، 39 شارع ابن سينا، أگدال. ساعات عمل بيولاب (شارع بيروت) تُؤكَّد بالهاتف.</span>
+      </span>
     </div>
-
     <div class="detail">
       <div class="pair">
-        <div>
-          <p class="k">Adresse</p>
-          <p>Rue Beyrouth, immeuble Essada, entrée 4, 1<sup>er</sup> étage — Rabat</p>
-        </div>
-        <div class="ar" dir="rtl" lang="ar">
-          <p class="k">العنوان</p>
-          <p>شارع بيروت، عمارة السعادة، المدخل 4، الطابق الأول — الرباط</p>
-        </div>
-        <div>
-          <p class="k">Téléphone</p>
-          <p>05 37 72 08 35 · <span style="font-weight:400">Domicile : 06 37 65 59 25</span></p>
-        </div>
-        <div class="ar" dir="rtl" lang="ar">
-          <p class="k">الهاتف</p>
-          <p><span dir="ltr">05 37 72 08 35</span> · <span style="font-weight:400">المنزل: <span dir="ltr">06 37 65 59 25</span></span></p>
-        </div>
+        <div><p class="k">BIOLAB — adresse</p><p>Rue Beyrouth, immeuble Essada, entrée 4, 1<sup>er</sup> étage — Rabat</p></div>
+        <div class="ar" dir="rtl" lang="ar"><p class="k">بيولاب — العنوان</p><p>شارع بيروت، عمارة السعادة، المدخل 4، الطابق الأول — الرباط</p></div>
+        <div><p class="k">Téléphones</p><p><span dir="ltr">05 37 72 08 35</span> · <span style="font-weight:400">Domicile <span dir="ltr">06 37 65 59 25</span></span></p></div>
+        <div class="ar" dir="rtl" lang="ar"><p class="k">الهاتف</p><p><span dir="ltr">05 37 72 08 35</span> · <span style="font-weight:400">المنزل <span dir="ltr">06 37 65 59 25</span></span></p></div>
       </div>
     </div>
   </section>
@@ -121,7 +109,6 @@ footer p{margin:0 0 5px}
     </ol>
   </section>
 </main>
-
 <footer class="wrap">
   <p><b>معاينة مقترحة</b> — صفحة نموذجية أُعدّت لعرض الفكرة فقط، وليست الموقع الرسمي لمختبر بيولاب، ولا تُلزم المختبر بشيء.</p>
   <p><b>Aperçu proposé</b> — maquette préparée pour montrer l'idée seulement. Ce n'est pas le site officiel du Laboratoire BIOLAB et elle n'engage le laboratoire à rien.</p>
