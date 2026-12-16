@@ -10,7 +10,7 @@ window.MO_I18N = {
     "nav.contact": "تواصل",
 
     "hero.eyebrow": "مواقع · حجز · أتمتة",
-    "hero.title": "موقع يردّ ويحجز ويتابع — بالعربي والإنجليزي.",
+    "hero.title": "موقع يردّ ويحجز ويتابع، بالعربي والإنجليزي.",
     "hero.lede":
       "أبني مواقع وأنظمة صغيرة للعيادات والفنادق والمكاتب العقارية والمحلات. صفحة واحدة تُقرأ بشكل صحيح باللغتين، تعمل على الموبايل، وتستقبل الحجز بدون أن يعيد أحد كتابته بيده.",
     "hero.cta1": "شوف الأعمال",
@@ -56,7 +56,7 @@ window.MO_I18N = {
       "مواعيد أو طاولات أو غرف: العميل يختار الوقت، ويوصلك في رسالة. بدون موظف استقبال ينقل الأسماء بين التطبيقات.",
     "svc.3.t": "شات بوت يردّ",
     "svc.3.d":
-      "الأسعار والمواعيد والموقع وما تقدمه — يردّ على الموقع أو في واتساب، بلغة العميل، الساعة 2 بالليل.",
+      "الأسعار والمواعيد والموقع وما تقدمه، يردّ على الموقع أو في واتساب، بلغة العميل، الساعة 2 بالليل.",
     "svc.4.t": "متابعة آلية",
     "svc.4.d": "تذكير قبل الموعد، ورسالة بعده، وتنبيه لمن استفسر وسكت.",
     "svc.5.t": "عربي ↔ إنجليزي بجد",
@@ -64,7 +64,7 @@ window.MO_I18N = {
       "نسخة ثانية حقيقية من الموقع، لا ترجمة آلية ملصوقة فوق الأصل. ولغات أخرى عند الطلب.",
     "svc.6.t": "تقارير ولوحات معلومات",
     "svc.6.d":
-      "صفحة واحدة تجمع الأرقام اللي تتابعها فعلاً — الاستفسارات والحجوزات والمخزون والأسعار — بدل خمس ملفات إكسل.",
+      "صفحة واحدة تجمع الأرقام اللي تتابعها فعلاً: الاستفسارات والحجوزات والمخزون والأسعار. بدل خمس ملفات إكسل.",
     "svc.7.t": "سكربتات تعمل الجزء الممل",
     "svc.7.d":
       "تجميع أسعار الموردين، تنظيف قائمة، تحويل PDF إلى جدول. تعمل بمواعيد، وتخبرك لو تعطلت.",
@@ -87,7 +87,7 @@ window.MO_I18N = {
 
     "contact.title": "قولي بتبيع إيه، وإيه اللي مش شغال.",
     "contact.lede":
-      "رسالة قصيرة تكفي. لو بعتّ رابط موقعك سأفتحه وأردّ بما أغيّره — هذا الجزء مجاني ولا يُلزمك بشيء.",
+      "رسالة قصيرة تكفي. لو بعتّ رابط موقعك سأفتحه وأردّ بما أغيّره. هذا الجزء مجاني ولا يُلزمك بشيء.",
     "contact.emailLabel": "البريد",
     "contact.meta": "عربي أو إنجليزي. أردّ خلال يوم عمل واحد، بتوقيت القاهرة.",
 
@@ -115,7 +115,7 @@ window.MO_I18N = {
     "dental.hero.cta1": "احجز موعد",
     "dental.hero.cta2": "اتصل بالعيادة",
     "dental.panel.1.k": "مفتوح اليوم",
-    "dental.panel.1.v": "10:00 — 21:00",
+    "dental.panel.1.v": "10:00 إلى 21:00",
     "dental.panel.2.k": "أول زيارة",
     "dental.panel.2.v": "30 دقيقة، كشف وخطة",
     "dental.panel.3.k": "طوارئ",
@@ -158,7 +158,7 @@ window.MO_I18N = {
 
     "dental.hours.kicker": "الزيارة",
     "dental.hours.title": "المواعيد وكيف تجدنا",
-    "dental.day.sat": "السبت — الخميس",
+    "dental.day.sat": "السبت إلى الخميس",
     "dental.day.fri": "الجمعة",
     "dental.hours.closed": "مغلق",
     "dental.day.emerg": "خط الطوارئ",
@@ -332,41 +332,41 @@ window.MO_META = {
   site: {
     en: {
       title:
-        "mo — websites, booking pages and automations in Arabic and English",
+        "mo: websites, booking pages and automations in Arabic and English",
       desc: "I build fast, bilingual websites, booking pages and small automations for clinics, hotels, real estate offices and shops in the Gulf, Egypt and North Africa. Three concept demos to look at.",
     },
     ar: {
-      title: "mo — مواقع وصفحات حجز وأتمتة بالعربي والإنجليزي",
+      title: "mo: مواقع وصفحات حجز وأتمتة بالعربي والإنجليزي",
       desc: "أبني مواقع سريعة باللغتين، وصفحات حجز، وأتمتة صغيرة للعيادات والفنادق والمكاتب العقارية والمحلات في الخليج ومصر وشمال أفريقيا. ثلاثة نماذج تجريبية للنظر.",
     },
   },
   dental: {
     en: {
-      title: "Nour Dental — concept demo by mo",
+      title: "Nour Dental · concept demo by mo",
       desc: "A concept demo of a bilingual dental clinic website: treatments, prices, hours and a two-step booking form. Built by mo as a design concept, not a client project.",
     },
     ar: {
-      title: "نور دنتال — نموذج تجريبي من mo",
+      title: "نور دنتال · نموذج تجريبي من mo",
       desc: "نموذج تجريبي لموقع عيادة أسنان بالعربية والإنجليزية: العلاجات والأسعار والمواعيد ونموذج حجز في خطوتين. تصميم تجريبي وليس مشروع عميل.",
     },
   },
   hotel: {
     en: {
-      title: "Sidi Bay — concept demo by mo",
+      title: "Sidi Bay · concept demo by mo",
       desc: "A concept demo of a bilingual hotel website: rooms with rates, what is included, and a booking enquiry. Built by mo as a design concept, not a client project.",
     },
     ar: {
-      title: "سيدي باي — نموذج تجريبي من mo",
+      title: "سيدي باي · نموذج تجريبي من mo",
       desc: "نموذج تجريبي لموقع فندق بالعربية والإنجليزية: غرف بأسعارها وما يشمله السعر واستفسار حجز. تصميم تجريبي وليس مشروع عميل.",
     },
   },
   estate: {
     en: {
-      title: "Marsa Properties — concept demo by mo",
+      title: "Marsa Properties · concept demo by mo",
       desc: "A concept demo of a bilingual real estate website: listings with the numbers that matter, a viewing request, and a page that loads fast. Built by mo as a design concept, not a client project.",
     },
     ar: {
-      title: "مرسى للعقارات — نموذج تجريبي من mo",
+      title: "مرسى للعقارات · نموذج تجريبي من mo",
       desc: "نموذج تجريبي لموقع عقارات بالعربية والإنجليزية: وحدات بالأرقام المهمة وطلب معاينة وصفحة سريعة. تصميم تجريبي وليس مشروع عميل.",
     },
   },
