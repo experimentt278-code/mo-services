@@ -408,6 +408,14 @@ html[lang="ar"] .mailto__label {
   color: rgba(246, 244, 239, 0.62);
 }
 
+.contact__fine {
+  margin-block-start: 14px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid rgba(246, 244, 239, 0.18);
+  font-size: 13.5px;
+  color: rgba(246, 244, 239, 0.55);
+}
+
 @media (min-width: 860px) {
   .contact {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
