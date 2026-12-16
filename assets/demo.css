@@ -682,3 +682,262 @@ body[data-page="estate"] .d-hero h1 {
   font-size: 13.5px;
   color: var(--d-muted);
 }
+
+/* ==========================================================================
+   Theme 4 — law office
+   ========================================================================== */
+
+body[data-page="law"] {
+  --d-bg: #f7f5f2;
+  --d-surface: #ffffff;
+  --d-ink: #1b2430;
+  --d-soft: #45505f;
+  --d-muted: #78828f;
+  --d-accent: #8c2f39;
+  --d-on-accent: #ffffff;
+  --d-line: rgba(27, 36, 48, 0.13);
+  --d-line-strong: rgba(27, 36, 48, 0.3);
+  --d-radius: 4px;
+}
+
+body[data-page="law"] .d-hero h1,
+body[data-page="law"] .d-section__head h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+html[lang="ar"] body[data-page="law"] .d-hero h1,
+html[lang="ar"] body[data-page="law"] .d-section__head h2 {
+  font-family: var(--sans);
+  font-weight: 600;
+}
+
+body[data-page="law"] .d-hero {
+  border-block-end: 1px solid var(--d-line);
+}
+
+.law-practice {
+  border-block-start: 1px solid var(--d-line-strong);
+}
+
+.law-practice li {
+  padding-block: 16px;
+  border-block-end: 1px solid var(--d-line);
+  display: grid;
+  gap: 2px;
+}
+
+.law-practice h3 {
+  font-size: 17px;
+  margin: 0;
+}
+
+.law-practice p {
+  font-size: 14.5px;
+  color: var(--d-soft);
+}
+
+.law-fee {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 13px;
+  border-block-end: 1px solid var(--d-line);
+  font-size: 15px;
+}
+
+.law-fee:last-child {
+  border-block-end: 0;
+}
+
+.law-fee strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.law-fee span:first-child {
+  color: var(--d-soft);
+}
+
+/* ==========================================================================
+   Theme 5 — trading and supply
+   ========================================================================== */
+
+body[data-page="trade"] {
+  --d-bg: #f3f5f8;
+  --d-surface: #ffffff;
+  --d-ink: #12263d;
+  --d-soft: #40536b;
+  --d-muted: #6d7f93;
+  --d-accent: #1f3a5f;
+  --d-on-accent: #ffffff;
+  --d-line: rgba(18, 38, 61, 0.13);
+  --d-line-strong: rgba(18, 38, 61, 0.3);
+  --d-radius: 8px;
+}
+
+body[data-page="trade"] .d-cta {
+  background: #d98324;
+  color: #24160a;
+}
+
+body[data-page="trade"] .d-hero {
+  border-block-end: 3px solid #d98324;
+}
+
+.trade-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  background: var(--d-surface);
+  border: 1px solid var(--d-line);
+}
+
+.trade-table caption {
+  text-align: start;
+  font-size: 13px;
+  color: var(--d-muted);
+  padding-block-end: 10px;
+}
+
+.trade-table th,
+.trade-table td {
+  text-align: start;
+  padding: 11px 14px;
+  border-block-end: 1px solid var(--d-line);
+}
+
+.trade-table thead th {
+  background: #e7ecf3;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--d-soft);
+}
+
+html[lang="ar"] .trade-table thead th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13.5px;
+}
+
+.trade-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.trade-table td:nth-child(2),
+.trade-table td:nth-child(3) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-steps {
+  display: grid;
+  gap: 14px;
+}
+
+.trade-steps li {
+  background: var(--d-surface);
+  border: 1px solid var(--d-line);
+  border-inline-start: 4px solid #d98324;
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+
+.trade-steps strong {
+  display: block;
+  font-size: 15.5px;
+  margin-block-end: 3px;
+}
+
+.trade-steps span {
+  font-size: 14.5px;
+  color: var(--d-soft);
+}
+
+/* ==========================================================================
+   Theme 6 — landscaping and outdoor furniture
+   ========================================================================== */
+
+body[data-page="garden"] {
+  --d-bg: #f4f2e9;
+  --d-surface: #fffdf6;
+  --d-ink: #23301f;
+  --d-soft: #4a5744;
+  --d-muted: #7a8574;
+  --d-accent: #2f6b46;
+  --d-on-accent: #ffffff;
+  --d-line: rgba(35, 48, 31, 0.14);
+  --d-line-strong: rgba(35, 48, 31, 0.3);
+  --d-radius: 16px;
+}
+
+.garden-range {
+  background: var(--d-surface);
+  border: 1px solid var(--d-line);
+  border-radius: var(--d-radius);
+  overflow: hidden;
+}
+
+.garden-range__art {
+  aspect-ratio: 4 / 3;
+  background: #e3ebd8;
+}
+
+.garden-range__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.garden-range__body {
+  padding: 16px 18px 18px;
+}
+
+.garden-range__body h3 {
+  font-size: 17px;
+  margin-block-end: 4px;
+}
+
+.garden-range__body p {
+  font-size: 14.5px;
+  color: var(--d-soft);
+  margin-block-end: 10px;
+}
+
+.garden-price {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--d-ink);
+}
+
+.garden-price small {
+  display: block;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--d-muted);
+}
+
+.garden-list li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding-block: 9px;
+  border-block-end: 1px solid var(--d-line);
+  font-size: 15px;
+  color: var(--d-soft);
+}
+
+.garden-list li:last-child {
+  border-block-end: 0;
+}
+
+.garden-list li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c26a3f;
+  flex: none;
+  transform: translateY(-2px);
+}
