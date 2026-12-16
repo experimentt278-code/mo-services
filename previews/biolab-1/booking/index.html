@@ -145,7 +145,7 @@ footer p{margin:0 0 5px}
       <dt>Heure souhaitée</dt><dd id="d-time">—</dd>
       <dt>Au nom de</dt><dd id="d-name">—</dd>
     </dl>
-    <p class="note">Démonstration : cette demande n'existe pas, aucune donnée n'a été envoyée ni conservée, et le laboratoire n'a rien reçu. · <span class="ar" dir="rtl" lang="ar">عرض تجريبي: هذا الطلب غير حقيقي، ولم تُرسل أي بيانات ولم يحفظ أي شيء، ولم يتلقَّ المختبر شيئاً.</span></p>
+    <p class="note">Démonstration : cette demande n'existe pas, aucune donnée personnelle n'a été envoyée ni conservée, et le laboratoire n'a rien reçu. Les indisponibilités de la démonstration restent dans ce navigateur. · <span class="ar" dir="rtl" lang="ar">عرض تجريبي: هذا الطلب غير حقيقي، ولم تُرسل أي بيانات شخصية ولم يُحفظ شيء، ولم يتلقَّ المختبر شيئاً. أما أوقات عدم الإتاحة في هذا العرض فتبقى في هذا المتصفح.</span></p>
     <button id="again">Recommencer · إعادة</button>
   </section>
 
@@ -190,6 +190,11 @@ footer p{margin:0 0 5px}
   var elConfirm = document.getElementById("confirm");
   var elErr = document.getElementById("err");
   var elDone = document.getElementById("done");
+  var ADMIN = null;
+  try { var rawAdmin = localStorage.getItem("biolab_admin_v1"); if (rawAdmin) ADMIN = JSON.parse(rawAdmin); } catch(e) { ADMIN = null; }
+  function adminBlocked(day){ return (ADMIN && ADMIN.blockedTimes && ADMIN.blockedTimes[day]) || []; }
+  function adminBooked(day){ return (ADMIN && ADMIN.bookings) ? ADMIN.bookings.filter(function(b){return b.day===day;}).map(function(b){return b.time;}) : []; }
+  function adminDayBlocked(day){ return !!(ADMIN && ADMIN.blockedDays && ADMIN.blockedDays.indexOf(day)>=0); }
 
   function buildDays(){
     var fr = new Intl.DateTimeFormat("fr-FR",{weekday:"short", day:"numeric", month:"short"});
@@ -216,16 +221,25 @@ footer p{margin:0 0 5px}
   function renderSlots(){
     elSlots.innerHTML = "";
     if(!state.svc){ elSummary.innerHTML = 'Choisissez un type de prélèvement pour voir les créneaux. <span class="ar" dir="rtl" lang="ar">اختاروا نوع السحب لعرض المواعيد.</span>'; return; }
-    var taken = TAKEN[state.svc] || [];
-    TIMES.forEach(function(t,idx){
+    if(adminDayBlocked(state.day)){
+      elSlots.innerHTML = '<p class="note" style="grid-column:1/-1">Aucun créneau ce jour. · <span class="ar" dir="rtl" lang="ar">لا مواعيد في هذا اليوم.</span></p>';
+      elSummary.innerHTML = "";
+      state.time = null; check();
+      return;
+    }
+    var skip = adminBlocked(state.day).concat(adminBooked(state.day));
+    TIMES.forEach(function(t){
+      if(skip.indexOf(t) >= 0) return;
       var b = document.createElement("button");
       b.className = "slot";
       b.textContent = t;
       b.setAttribute("aria-pressed", state.time===t ? "true":"false");
-      /* level 1: a request, no live availability, so every time stays selectable */
       b.addEventListener("click", function(){ state.time=t; renderSlots(); });
       elSlots.appendChild(b);
     });
+    if(!elSlots.children.length){
+      elSlots.innerHTML = '<p class="note" style="grid-column:1/-1">Aucun créneau libre ce jour. · <span class="ar" dir="rtl" lang="ar">لا مواعيد متاحة في هذا اليوم.</span></p>';
+    }
     var s = SERVICES[state.svc];
     elSummary.innerHTML = state.time
       ? s.fr+" · "+s.dur+" · "+days[state.day].fr+" · "+state.time+'<br><span class="ar" dir="rtl" lang="ar">'+s.ar+" · "+days[state.day].ar+" · "+state.time+'</span>'
