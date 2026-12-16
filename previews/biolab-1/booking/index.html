@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo de réservation — Laboratoire BIOLAB / حجز موعد — عرض تجريبي</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#7FE4D3;--ink:#13302B;--ink2:#1f4a42;--paper:#fff;--wash:#f2fbf9;--line:#d9eeea;--danger:#b3423a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+[lang="ar"],.ar{font-family:"Noto Kufi Arabic","Public Sans",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.ribbon{background:#0d241f;color:#cfeee8;font-size:12px;padding:7px 16px;text-align:center}
+.ribbon b{color:var(--mint)}
+.demo-note{background:#fff6e5;border-bottom:1px solid #f0dcb4;color:#6b4c14;font-size:12.5px;padding:9px 16px;text-align:center}
+.demo-note b{color:#4a3309}
+header{padding:14px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.brandleft{display:flex;align-items:center;gap:12px}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--mint);display:grid;place-items:center;font-weight:800;font-size:13px}
+.names strong{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.names span{font-size:11.5px;color:var(--ink2)}
+.backlink{font-size:12.5px;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(22px,5.4vw,30px);line-height:1.15;margin:20px 0 4px;letter-spacing:-.01em}
+h1 .ar{display:block;font-size:.78em;font-weight:700;margin-top:6px}
+.lede{margin:0 0 6px;color:var(--ink2);font-size:14px}
+.lede .ar{display:block;margin-top:4px;font-size:13px}
+.step{margin:22px 0 0}
+.step h2{font-size:14px;margin:0 0 10px;display:flex;align-items:center;gap:9px}
+.step h2 .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--mint);display:grid;place-items:center;font-size:12.5px;font-weight:800;flex:0 0 auto}
+.step h2 .ar{font-weight:600;font-size:12.5px;color:var(--ink2)}
+.services{display:grid;gap:8px}
+@media(min-width:620px){.services{grid-template-columns:1fr 1fr}}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;background:var(--paper);border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;min-height:62px}
+.svc[aria-pressed="true"]{border-color:var(--ink);background:var(--wash)}
+.svc b{display:block;font-size:14px}
+.svc .ar{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.svc .dur{font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap;background:var(--wash);border-radius:999px;padding:4px 9px}
+.svc[aria-pressed="true"] .dur{background:var(--mint);color:var(--ink)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.day{flex:0 0 auto;min-width:74px;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;font:inherit;color:inherit;cursor:pointer;text-align:center}
+.day[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#eafffb}
+.day small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.day b{display:block;font-size:13.5px;margin-top:2px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+@media(min-width:560px){.slots{grid-template-columns:repeat(4,1fr)}}
+.slot{border:1.5px solid var(--line);background:var(--paper);border-radius:11px;padding:11px 6px;font:inherit;font-weight:700;font-size:14px;color:inherit;cursor:pointer;min-height:46px}
+.slot[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#eafffb}
+.slot[disabled]{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.form{display:grid;gap:10px;margin-top:12px}
+@media(min-width:620px){.form{grid-template-columns:1fr 1fr}}
+.field label{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#5d8b83;font-weight:800;margin-bottom:4px}
+.field label .ar{text-transform:none;letter-spacing:0}
+.field input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:11px;padding:0 12px;font:inherit;font-size:15px;background:var(--paper);color:var(--ink)}
+.field input:focus{outline:2px solid var(--mint);outline-offset:1px}
+.confirm{grid-column:1/-1;margin-top:4px;min-height:54px;border:0;border-radius:13px;background:var(--ink);color:#eafffb;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer}
+.confirm:disabled{opacity:.45;cursor:not-allowed}
+.err{grid-column:1/-1;color:var(--danger);font-size:13px;margin:0;min-height:0}
+.summary{margin:10px 0 0;border:1px dashed var(--line);border-radius:12px;padding:12px;font-size:13.5px;color:var(--ink2);background:var(--wash)}
+.done{margin:24px 0 0;border:1.5px solid var(--ink);border-radius:16px;padding:18px;display:none}
+.done.show{display:block}
+.done h2{margin:0 0 6px;font-size:19px}
+.done h2 .ar{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin-top:3px}
+.ref{display:inline-block;margin:10px 0 4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:700;background:var(--mint);color:var(--ink);border-radius:9px;padding:7px 12px;letter-spacing:.06em}
+.done dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+.done dt{color:#5d8b83;font-weight:700}
+.done dd{margin:0;font-weight:600}
+.done p.note{margin:14px 0 0;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+.done button{margin-top:14px;min-height:46px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:11px;font:inherit;font-weight:700;font-size:14px;padding:0 16px;cursor:pointer}
+.hours{margin:26px 0 0;background:var(--ink);color:#eafffb;border-radius:14px;padding:16px}
+.hours .row{display:flex;gap:9px;align-items:flex-start;font-size:13.5px}
+.hours .dot{width:9px;height:9px;border-radius:50%;background:#3ee0b0;box-shadow:0 0 0 4px rgba(62,224,176,.18);margin-top:5px;flex:0 0 auto}
+.hours b{font-weight:800}
+.hours .ar{display:block;font-size:12px;color:#a9d8cf;margin-top:3px}
+.hours .sub{margin:10px 0 0;font-size:12px;color:#9ecfc6;border-top:1px solid rgba(255,255,255,.14);padding-top:9px}
+footer{margin-top:26px;border-top:1px solid var(--line);padding:14px 0 36px;color:#5d8b83;font-size:12px}
+footer p{margin:0 0 5px}
+</style>
+</head>
+<body>
+<div class="ribbon">معاينة مقترحة · Aperçu proposé — <b>maquette / نموذج</b> — غير رسمي · non officiel</div>
+<div class="demo-note"><b>Démonstration</b> : les créneaux sont inventés, rien n'est envoyé, aucune donnée n'est conservée. · <span class="ar" dir="rtl" lang="ar"><b>عرض تجريبي</b>: المواعيد مخترعة، لا يُرسل أي شيء ولا تُحفظ أي بيانات.</span></div>
+
+<header>
+  <div class="wrap brand">
+    <div class="brandleft">
+      <div class="mark">BL</div>
+      <div class="names"><strong>Laboratoire BIOLAB</strong><span class="ar" dir="rtl" lang="ar">مختبر بيولاب للتحاليل الطبية</span></div>
+    </div>
+    <a class="backlink" href="../">← Aperçu · المعاينة</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Réserver un prélèvement.
+    <span class="ar" dir="rtl" lang="ar">احجز موعد سحب.</span>
+  </h1>
+  <p class="lede">Choisissez le type de prélèvement, un jour et une heure. Trois étapes, aucune attente au téléphone.
+    <span class="ar" dir="rtl" lang="ar">اختاروا نوع السحب واليوم والساعة. ثلاث خطوات، دون انتظار على الهاتف.</span>
+  </p>
+
+  <section class="step">
+    <h2><span class="n">1</span><span>Le type de prélèvement</span><span class="ar" dir="rtl" lang="ar">نوع السحب</span></h2>
+    <div class="services" id="services" role="group" aria-label="Type de prélèvement">
+      <button class="svc" data-svc="blood" aria-pressed="false"><span><b>Prise de sang — analyses courantes</b><span class="ar" dir="rtl" lang="ar">سحب دم — تحاليل عادية</span></span><span class="dur">10 min</span></button>
+      <button class="svc" data-svc="glucose" aria-pressed="false"><span><b>Glycémie à jeun</b><span class="ar" dir="rtl" lang="ar">سكر الدم على الريق</span></span><span class="dur">10 min</span></button>
+      <button class="svc" data-svc="home" aria-pressed="false"><span><b>Prélèvement à domicile</b><span class="ar" dir="rtl" lang="ar">سحب في المنزل</span></span><span class="dur">20 min</span></button>
+      <button class="svc" data-svc="pickup" aria-pressed="false"><span><b>Retrait de résultats</b><span class="ar" dir="rtl" lang="ar">سحب النتائج</span></span><span class="dur">5 min</span></button>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><span class="n">2</span><span>Le jour et l'heure</span><span class="ar" dir="rtl" lang="ar">اليوم والساعة</span></h2>
+    <div class="days" id="days" role="group" aria-label="Jour"></div>
+    <div class="slots" id="slots" role="group" aria-label="Créneau"></div>
+    <p class="summary" id="summary">Choisissez un type de prélèvement pour voir les créneaux. <span class="ar" dir="rtl" lang="ar">اختاروا نوع السحب لعرض المواعيد.</span></p>
+  </section>
+
+  <section class="step" id="step3">
+    <h2><span class="n">3</span><span>Vos coordonnées</span><span class="ar" dir="rtl" lang="ar">بياناتكم</span></h2>
+    <div class="form">
+      <div class="field">
+        <label for="name">Nom · <span class="ar" dir="rtl" lang="ar">الاسم</span></label>
+        <input id="name" name="name" type="text" autocomplete="off" placeholder="Nom et prénom">
+      </div>
+      <div class="field">
+        <label for="phone">Téléphone · <span class="ar" dir="rtl" lang="ar">الهاتف</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="06 00 00 00 00">
+      </div>
+      <p class="err" id="err"></p>
+      <button class="confirm" id="confirm" disabled>Confirmer le créneau · تأكيد الموعد</button>
+    </div>
+  </section>
+
+  <section class="done" id="done" aria-live="polite">
+    <h2>Créneau confirmé<span class="ar" dir="rtl" lang="ar">تم تأكيد الموعد</span></h2>
+    <div class="ref" id="ref">BIO-DEMO-0000</div>
+    <dl>
+      <dt>Prélèvement</dt><dd id="d-svc">—</dd>
+      <dt>Jour</dt><dd id="d-day">—</dd>
+      <dt>Heure</dt><dd id="d-time">—</dd>
+      <dt>Au nom de</dt><dd id="d-name">—</dd>
+    </dl>
+    <p class="note">Démonstration : ce rendez-vous n'existe pas, aucune donnée n'a été envoyée ni conservée, et le laboratoire n'a rien reçu. · <span class="ar" dir="rtl" lang="ar">عرض تجريبي: هذا الموعد غير حقيقي، ولم تُرسل أي بيانات ولم يحفظ أي شيء، ولم يتلقَّ المختبر شيئاً.</span></p>
+    <button id="again">Recommencer · إعادة</button>
+  </section>
+
+  <section class="hours">
+    <div class="row">
+      <span class="dot"></span>
+      <span><b>Accueil 24h/24, 7j/7 — Laboratoire IBNSINA</b>, 39 avenue Ibn Sina, Agdal — 05 37 68 18 38
+        <span class="ar" dir="rtl" lang="ar"><b>استقبال 24 ساعة على 24 — مختبر ابن سينا</b>، 39 شارع ابن سينا، أگدال — 05 37 68 18 38</span>
+      </span>
+    </div>
+    <p class="sub">Horaires d'ouverture de BIOLAB (Rue Beyrouth) à confirmer par téléphone. · <span class="ar" dir="rtl" lang="ar">ساعات عمل بيولاب (شارع بيروت) تُؤكَّد بالهاتف.</span></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><b>معاينة مقترحة</b> — صفحة نموذجية أُعدّت لعرض الفكرة فقط، وليست الموقع الرسمي لمختبر بيولاب، ولا تُلزم المختبر بشيء. المواعيد المعروضة مخترعة.</p>
+  <p><b>Aperçu proposé</b> — maquette préparée pour montrer l'idée seulement. Ce n'est pas le site officiel du Laboratoire BIOLAB, elle n'engage le laboratoire à rien, et les créneaux affichés sont inventés.</p>
+</footer>
+
+<script>
+(function(){
+  var SERVICES = {
+    blood:   {fr:"Prise de sang — analyses courantes", ar:"سحب دم — تحاليل عادية", dur:"10 min"},
+    glucose: {fr:"Glycémie à jeun", ar:"سكر الدم على الريق", dur:"10 min"},
+    home:    {fr:"Prélèvement à domicile", ar:"سحب في المنزل", dur:"20 min"},
+    pickup:  {fr:"Retrait de résultats", ar:"سحب النتائج", dur:"5 min"}
+  };
+  var TIMES = ["07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","14:00","14:30","15:00","16:00"];
+  var TAKEN = {blood:[2,5,9], glucose:[0,6], home:[3,8], pickup:[1,4,7,10]};
+
+  var state = {svc:null, day:0, time:null};
+  var days = [];
+
+  var elServices = document.getElementById("services");
+  var elDays = document.getElementById("days");
+  var elSlots = document.getElementById("slots");
+  var elSummary = document.getElementById("summary");
+  var elName = document.getElementById("name");
+  var elPhone = document.getElementById("phone");
+  var elConfirm = document.getElementById("confirm");
+  var elErr = document.getElementById("err");
+  var elDone = document.getElementById("done");
+
+  function buildDays(){
+    var fr = new Intl.DateTimeFormat("fr-FR",{weekday:"short", day:"numeric", month:"short"});
+    var ar = new Intl.DateTimeFormat("ar-MA",{weekday:"short", day:"numeric", month:"short"});
+    var now = new Date();
+    for(var i=0;i<7;i++){
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+i);
+      days.push({fr:fr.format(d), ar:ar.format(d)});
+    }
+  }
+
+  function renderDays(){
+    elDays.innerHTML = "";
+    days.forEach(function(d,i){
+      var b = document.createElement("button");
+      b.className = "day";
+      b.setAttribute("aria-pressed", i===state.day ? "true":"false");
+      b.innerHTML = '<small>'+(i===0?"Auj. · اليوم":d.fr)+'</small><b>'+d.fr.replace(/^\S+\s/,"")+'</b><span class="ar" dir="rtl" style="font-size:11px;opacity:.8">'+d.ar+'</span>';
+      b.addEventListener("click", function(){ state.day=i; state.time=null; renderDays(); renderSlots(); });
+      elDays.appendChild(b);
+    });
+  }
+
+  function renderSlots(){
+    elSlots.innerHTML = "";
+    if(!state.svc){ elSummary.innerHTML = 'Choisissez un type de prélèvement pour voir les créneaux. <span class="ar" dir="rtl" lang="ar">اختاروا نوع السحب لعرض المواعيد.</span>'; return; }
+    var taken = TAKEN[state.svc] || [];
+    TIMES.forEach(function(t,idx){
+      var b = document.createElement("button");
+      b.className = "slot";
+      b.textContent = t;
+      b.setAttribute("aria-pressed", state.time===t ? "true":"false");
+      if(taken.indexOf(idx)>=0){ b.disabled = true; }
+      b.addEventListener("click", function(){ state.time=t; renderSlots(); });
+      elSlots.appendChild(b);
+    });
+    var s = SERVICES[state.svc];
+    elSummary.innerHTML = state.time
+      ? s.fr+" · "+s.dur+" · "+days[state.day].fr+" · "+state.time+'<br><span class="ar" dir="rtl" lang="ar">'+s.ar+" · "+days[state.day].ar+" · "+state.time+'</span>'
+      : s.fr+" · "+s.dur+" — "+days[state.day].fr+'<br><span class="ar" dir="rtl" lang="ar">'+s.ar+" · "+days[state.day].ar+'</span>';
+    check();
+  }
+
+  function check(){
+    var ok = state.svc && state.time && elName.value.trim().length>1 && elPhone.value.replace(/[^0-9]/g,"").length>=8;
+    elConfirm.disabled = !ok;
+  }
+
+  elServices.addEventListener("click", function(e){
+    var b = e.target.closest(".svc"); if(!b) return;
+    state.svc = b.getAttribute("data-svc");
+    state.time = null;
+    [].forEach.call(elServices.children, function(c){ c.setAttribute("aria-pressed", c===b ? "true":"false"); });
+    renderSlots();
+  });
+  elName.addEventListener("input", check);
+  elPhone.addEventListener("input", check);
+
+  elConfirm.addEventListener("click", function(){
+    elErr.textContent = "";
+    if(!state.svc || !state.time){ elErr.textContent = "Choisissez un créneau."; return; }
+    var ref = "BIO-DEMO-" + Math.random().toString(36).slice(2,6).toUpperCase();
+    document.getElementById("ref").textContent = ref;
+    document.getElementById("d-svc").textContent = SERVICES[state.svc].fr + " · " + SERVICES[state.svc].dur;
+    document.getElementById("d-day").textContent = days[state.day].fr;
+    document.getElementById("d-time").textContent = state.time;
+    document.getElementById("d-name").textContent = elName.value.trim();
+    elDone.classList.add("show");
+    elDone.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("again").addEventListener("click", function(){
+    state = {svc:null, day:0, time:null};
+    elName.value = ""; elPhone.value = "";
+    [].forEach.call(elServices.children, function(c){ c.setAttribute("aria-pressed","false"); });
+    elDone.classList.remove("show");
+    renderDays(); renderSlots(); check();
+  });
+
+  buildDays(); renderDays(); renderSlots(); check();
+})();
+</script>
+</body>
+</html>
