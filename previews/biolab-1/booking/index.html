@@ -132,17 +132,17 @@ footer p{margin:0 0 5px}
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="06 00 00 00 00">
       </div>
       <p class="err" id="err"></p>
-      <button class="confirm" id="confirm" disabled>Confirmer — démonstration · تأكيد (تجريبي)</button>
+      <button class="confirm" id="confirm" disabled>Envoyer la demande — démonstration · إرسال الطلب (تجريبي)</button>
     </div>
   </section>
 
   <section class="done" id="done" aria-live="polite">
-    <h2>Créneau confirmé<span class="ar" dir="rtl" lang="ar">تم تأكيد الموعد</span></h2>
-    <div class="ref" id="ref">DEMO-BIO-0000</div>
+    <h2>Demande reçue<span class="ar" dir="rtl" lang="ar">تم استلام الطلب</span></h2>
+    <p class="note" style="margin:0 0 10px">Ce n'est pas encore un rendez-vous : le laboratoire vous confirmera par téléphone. · <span class="ar" dir="rtl" lang="ar">هذا ليس موعداً بعد: سيؤكد لكم المختبر الموعد بالهاتف.</span></p>
     <dl>
       <dt>Prélèvement</dt><dd id="d-svc">—</dd>
-      <dt>Jour</dt><dd id="d-day">—</dd>
-      <dt>Heure</dt><dd id="d-time">—</dd>
+      <dt>Jour souhaité</dt><dd id="d-day">—</dd>
+      <dt>Heure souhaitée</dt><dd id="d-time">—</dd>
       <dt>Au nom de</dt><dd id="d-name">—</dd>
     </dl>
     <p class="note">Démonstration : ce rendez-vous n'existe pas, aucune donnée n'a été envoyée ni conservée, et le laboratoire n'a rien reçu. · <span class="ar" dir="rtl" lang="ar">عرض تجريبي: هذا الموعد غير حقيقي، ولم تُرسل أي بيانات ولم يحفظ أي شيء، ولم يتلقَّ المختبر شيئاً.</span></p>
@@ -222,7 +222,7 @@ footer p{margin:0 0 5px}
       b.className = "slot";
       b.textContent = t;
       b.setAttribute("aria-pressed", state.time===t ? "true":"false");
-      if(taken.indexOf(idx)>=0){ b.disabled = true; }
+      /* level 1: a request, no live availability, so every time stays selectable */
       b.addEventListener("click", function(){ state.time=t; renderSlots(); });
       elSlots.appendChild(b);
     });
@@ -251,8 +251,6 @@ footer p{margin:0 0 5px}
   elConfirm.addEventListener("click", function(){
     elErr.textContent = "";
     if(!state.svc || !state.time){ elErr.textContent = "Choisissez un créneau."; return; }
-    var ref = "DEMO-BIO-" + Math.random().toString(36).slice(2,6).toUpperCase();
-    document.getElementById("ref").textContent = ref;
     document.getElementById("d-svc").textContent = SERVICES[state.svc].fr + " · " + SERVICES[state.svc].dur;
     document.getElementById("d-day").textContent = days[state.day].fr;
     document.getElementById("d-time").textContent = state.time;
