@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panneau d'administration — démonstration · لوحة الإدارة (تجريبي)</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#7FE4D3;--ink:#13302B;--ink2:#1f4a42;--wash:#f2fbf9;--line:#d9eeea;--amber:#fff4d6;--amberline:#e8c97a;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}
+.ar{font-family:"Noto Kufi Arabic",system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 48px}
+.demo{background:var(--amber);border-bottom:1px solid var(--amberline);padding:10px 16px;font-size:12.5px;font-weight:700;text-align:center}
+header{background:var(--ink);color:#eafffb;padding:18px 16px}
+header .wrap{padding-bottom:0}
+h1{font-size:20px;margin:0 0 2px}
+header .ar{font-size:13px;opacity:.9}
+h2{font-size:16px;margin:26px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.who{font-weight:800;font-size:14.5px}
+.meta{font-size:12.5px;color:var(--ink2)}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#e8fbf7;color:var(--ink2);font-size:11.5px;font-weight:800}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:9px 12px;font-weight:800;font-size:13px}
+.btn.dark{background:var(--ink);color:#eafffb;border-color:var(--ink)}
+.btn.red{color:var(--red);border-color:#f2c9c5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 11px;font-weight:800;font-size:13px;min-width:64px}
+.chip.on{background:var(--ink);color:#eafffb;border-color:var(--ink)}
+.chip.blocked{background:#fdecea;border-color:#f2c9c5;color:var(--red);text-decoration:line-through}
+.chip.booked{background:#eef2f1;color:#7b8b88;text-decoration:line-through}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.slot{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 0;font-weight:800;font-size:13.5px;text-align:center}
+.note{font-size:12.5px;color:var(--ink2);margin:10px 0 0}
+footer{margin-top:26px;font-size:12px;color:var(--ink2);text-align:center}
+</style>
+</head>
+<body>
+<div class="demo">Démonstration : données inventées, rien n'est envoyé, rien n'est conservé sur un serveur. · <span class="ar" dir="rtl" lang="ar">عرض تجريبي: بيانات تصورية، ولا شيء يُرسل ولا يُحفظ على أي خادم.</span></div>
+
+<header>
+  <div class="wrap">
+    <h1>Panneau d'administration</h1>
+    <div class="ar" dir="rtl" lang="ar">لوحة الإدارة — مختبر بيولاب</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <h2>Le jour affiché<span class="ar" dir="rtl" lang="ar"> · اليوم المعروض</span></h2>
+  <div class="card">
+    <div class="chips" id="dayChips"></div>
+    <div style="margin-top:12px"><button class="btn dark" id="blockDay">Bloquer ce jour</button></div>
+  </div>
+
+  <h2>Les réservations du jour<span class="ar" dir="rtl" lang="ar"> · حجوزات اليوم</span></h2>
+  <div class="card" id="bookings"></div>
+  <p class="note">Annuler une réservation la retire et rouvre son créneau. · <span class="ar" dir="rtl" lang="ar">إلغاء الحجز يزيله ويعيد موعده متاحاً.</span></p>
+
+  <h2>Bloquer une heure<span class="ar" dir="rtl" lang="ar"> · إيقاف ساعة</span></h2>
+  <div class="card">
+    <div class="chips" id="hourChips"></div>
+    <p class="note">Touchez une heure pour la bloquer ou la rouvrir. · <span class="ar" dir="rtl" lang="ar">المسوا ساعة لإيقافها أو إعادة فتحها.</span></p>
+  </div>
+
+  <h2>Aperçu de la page publique<span class="ar" dir="rtl" lang="ar"> · معاينة الصفحة العامة</span></h2>
+  <div class="card">
+    <div class="meta" id="previewDay" style="font-weight:700"></div>
+    <div class="grid" id="preview"></div>
+    <p class="note">Ce que le patient voit pour ce jour : les créneaux pris ou bloqués n'apparaissent pas. · <span class="ar" dir="rtl" lang="ar">هذا ما يراه المريض في هذا اليوم: المواعيد المحجوزة أو الموقوفة لا تظهر.</span></p>
+  </div>
+
+  <footer>Démonstration · <a href="../">page de visite</a> · <a href="../booking/">page de réservation</a></footer>
+</div>
+
+<script>
+(function(){
+  var KEY="biolab_admin_v1";
+  var TIMES=["07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","15:00","16:00"];
+  var SERVICES={blood:"Prise de sang",glucose:"Glycémie à jeun",home:"Prélèvement à domicile",pickup:"Retrait de résultats"};
+  var DAYS=[]; var fmt=new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short"}); var now=new Date();
+  for(var i=0;i<7;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);DAYS.push(fmt.format(d));}
+
+  function seed(){return {day:0,blockedDays:[],blockedTimes:{},bookings:[
+    {id:"b1",day:0,time:"08:30",name:"Amina B.",svc:"blood"},
+    {id:"b2",day:0,time:"09:00",name:"Youssef K.",svc:"glucose"},
+    {id:"b3",day:0,time:"10:30",name:"Salma R.",svc:"home"}]};}
+  function load(){try{var r=localStorage.getItem(KEY);if(!r)return seed();var s=JSON.parse(r);if(!s||!s.bookings)return seed();return s;}catch(e){return seed();}}
+  function save(s){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}}
+  var S=load();
+
+  function booked(day){return S.bookings.filter(function(b){return b.day===day;}).map(function(b){return b.time;});}
+  function blocked(day){return S.blockedTimes[day]||[];}
+  function dayBlocked(day){return S.blockedDays.indexOf(day)>=0;}
+
+  function renderDays(){
+    var el=document.getElementById("dayChips"); el.innerHTML="";
+    DAYS.forEach(function(d,i){
+      var b=document.createElement("button");
+      b.className="chip"+(S.day===i?" on":"")+(dayBlocked(i)?" blocked":"");
+      b.textContent=d;
+      b.addEventListener("click",function(){S.day=i;save(S);renderAll();});
+      el.appendChild(b);
+    });
+    var bd=document.getElementById("blockDay");
+    bd.textContent=dayBlocked(S.day)?"Rouvrir ce jour · إعادة فتح اليوم":"Bloquer ce jour · إيقاف هذا اليوم";
+    bd.className="btn "+(dayBlocked(S.day)?"":"dark");
+  }
+
+  function renderBookings(){
+    var el=document.getElementById("bookings"); var rows=S.bookings.filter(function(b){return b.day===S.day;});
+    if(!rows.length){el.innerHTML='<div class="meta">Aucune réservation ce jour. · <span class="ar" dir="rtl" lang="ar">لا حجوزات في هذا اليوم.</span></div>';return;}
+    el.innerHTML="";
+    rows.sort(function(a,b){return a.time<b.time?-1:1;}).forEach(function(b){
+      var row=document.createElement("div"); row.className="row";
+      row.innerHTML='<div><div class="who">'+b.name+'</div><div class="meta">'+SERVICES[b.svc]+' · <span class="pill">'+b.time+'</span> · '+DAYS[b.day]+'</div></div>';
+      var btn=document.createElement("button"); btn.className="btn red"; btn.textContent="Annuler · إلغاء";
+      btn.addEventListener("click",function(){S.bookings=S.bookings.filter(function(x){return x.id!==b.id;});save(S);renderAll();});
+      row.appendChild(btn); el.appendChild(row);
+    });
+  }
+
+  function renderHours(){
+    var el=document.getElementById("hourChips"); el.innerHTML="";
+    var bt=booked(S.day), kt=blocked(S.day);
+    TIMES.forEach(function(t){
+      var isB=bt.indexOf(t)>=0, isK=kt.indexOf(t)>=0;
+      var b=document.createElement("button");
+      b.className="chip"+(isK?" blocked":"")+(isB?" booked":"");
+      b.textContent=t; b.disabled=isB;
+      if(!isB){ b.addEventListener("click",function(){
+        var arr=blocked(S.day).slice();
+        if(arr.indexOf(t)>=0){arr=arr.filter(function(x){return x!==t;});}else{arr.push(t);}
+        S.blockedTimes[S.day]=arr; save(S); renderAll();
+      });}
+      el.appendChild(b);
+    });
+  }
+
+  function renderPreview(){
+    document.getElementById("previewDay").textContent="Jour affiché : "+DAYS[S.day];
+    var el=document.getElementById("preview"); el.innerHTML="";
+    if(dayBlocked(S.day)){
+      el.innerHTML='<div class="meta" style="grid-column:1/-1">Jour bloqué : le patient lit « Aucun créneau ce jour ». · <span class="ar" dir="rtl" lang="ar">اليوم موقوف: يقرأ المريض «لا مواعيد في هذا اليوم».</span></div>';
+      return;
+    }
+    var bt=booked(S.day), kt=blocked(S.day), n=0;
+    TIMES.forEach(function(t){
+      if(bt.indexOf(t)>=0||kt.indexOf(t)>=0)return;
+      var d=document.createElement("div"); d.className="slot"; d.textContent=t; el.appendChild(d); n++;
+    });
+    if(!n){el.innerHTML='<div class="meta" style="grid-column:1/-1">Aucun créneau libre ce jour. · <span class="ar" dir="rtl" lang="ar">لا مواعيد متاحة في هذا اليوم.</span></div>';}
+  }
+
+  document.getElementById("blockDay").addEventListener("click",function(){
+    if(dayBlocked(S.day)){S.blockedDays=S.blockedDays.filter(function(x){return x!==S.day;});}
+    else{S.blockedDays.push(S.day);}
+    save(S); renderAll();
+  });
+
+  function renderAll(){renderDays();renderBookings();renderHours();renderPreview();}
+  renderAll();
+})();
+</script>
+</body>
+</html>
