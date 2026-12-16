@@ -37,6 +37,7 @@ h1 .ar{display:block;font-size:.78em;font-weight:700;margin-top:6px}
 .svc[aria-pressed="true"]{border-color:var(--ink);background:var(--wash)}
 .svc b{display:block;font-size:14px}
 .svc .ar{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.svc .prep{display:block;font-size:11.5px;color:#5d8b83;margin-top:4px}
 .svc .dur{font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap;background:var(--wash);border-radius:999px;padding:4px 9px}
 .svc[aria-pressed="true"] .dur{background:var(--mint);color:var(--ink)}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
@@ -105,10 +106,10 @@ footer p{margin:0 0 5px}
   <section class="step">
     <h2><span class="n">1</span><span>Le type de prélèvement</span><span class="ar" dir="rtl" lang="ar">نوع السحب</span></h2>
     <div class="services" id="services" role="group" aria-label="Type de prélèvement">
-      <button class="svc" data-svc="blood" aria-pressed="false"><span><b>Prise de sang — analyses courantes</b><span class="ar" dir="rtl" lang="ar">سحب دم — تحاليل عادية</span></span><span class="dur">10 min</span></button>
-      <button class="svc" data-svc="glucose" aria-pressed="false"><span><b>Glycémie à jeun</b><span class="ar" dir="rtl" lang="ar">سكر الدم على الريق</span></span><span class="dur">10 min</span></button>
-      <button class="svc" data-svc="home" aria-pressed="false"><span><b>Prélèvement à domicile</b><span class="ar" dir="rtl" lang="ar">سحب في المنزل</span></span><span class="dur">20 min</span></button>
-      <button class="svc" data-svc="pickup" aria-pressed="false"><span><b>Retrait de résultats</b><span class="ar" dir="rtl" lang="ar">سحب النتائج</span></span><span class="dur">5 min</span></button>
+      <button class="svc" data-svc="blood" aria-pressed="false"><span><b>Prise de sang — analyses courantes</b><span class="ar" dir="rtl" lang="ar">سحب دم — تحاليل عادية</span><span class="prep">Ordonnance + pièce d'identité · sang · délai à confirmer</span></span><span class="dur">10 min</span></button>
+      <button class="svc" data-svc="glucose" aria-pressed="false"><span><b>Glycémie à jeun</b><span class="ar" dir="rtl" lang="ar">سكر الدم على الريق</span><span class="prep">À jeun · sang · délai à confirmer</span></span><span class="dur">10 min</span></button>
+      <button class="svc" data-svc="home" aria-pressed="false"><span><b>Prélèvement à domicile</b><span class="ar" dir="rtl" lang="ar">سحب في المنزل</span><span class="prep">Ordonnance · infirmier à domicile · délai à confirmer</span></span><span class="dur">20 min</span></button>
+      <button class="svc" data-svc="pickup" aria-pressed="false"><span><b>Retrait de résultats</b><span class="ar" dir="rtl" lang="ar">سحب النتائج</span><span class="prep">Pièce d'identité · au laboratoire</span></span><span class="dur">5 min</span></button>
     </div>
   </section>
 
@@ -156,6 +157,8 @@ footer p{margin:0 0 5px}
       </span>
     </div>
     <p class="sub">Laboratoire BIOLAB, Rue Beyrouth — <a href="tel:+212537720835" style="color:#eafffb">05 37 72 08 35</a>. Horaires d'ouverture à confirmer par téléphone. · <span class="ar" dir="rtl" lang="ar">مختبر بيولاب، شارع بيروت — <span dir="ltr">05 37 72 08 35</span>. ساعات العمل تُؤكَّد بالهاتف.</span></p>
+    <p class="sub" style="border-top:0;padding-top:6px">Sur rendez-vous ou sans rendez-vous : à confirmer par téléphone. Apportez votre ordonnance et une pièce d'identité. · <span class="ar" dir="rtl" lang="ar">بموعد أو بدون موعد: يُرجى التأكيد بالهاتف. أحضروا الوصفة الطبية وبطاقة الهوية.</span></p>
+    <p style="margin:12px 0 0"><a href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Beyrouth+immeuble+Essada+Rabat" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:11px;background:var(--mint);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px">Itinéraire · الاتجاهات</a></p>
   </section>
 </main>
 
