@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Aperçu A — BIOLAB Rabat : horaires d'abord / معاينة: ساعات العمل أولاً</title>
+<title>Aperçu A — BIOLAB Rabat : l'accueil d'abord / معاينة: الاستقبال أولاً</title>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--mint:#7FE4D3;--ink:#13302B;--ink2:#1f4a42;--paper:#fff;--wash:#f2fbf9;--line:#d9eeea}
@@ -14,30 +14,39 @@ body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);ba
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
 .ribbon{background:#0d241f;color:#cfeee8;font-size:12px;padding:7px 16px;text-align:center}
 .ribbon b{color:var(--mint)}
-/* A: the hours band is the first thing on the page */
+footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0 38px;color:#5d8b83;font-size:12px}
+footer p{margin:0 0 5px}
+.dot{width:10px;height:10px;border-radius:50%;background:#3ee0b0;box-shadow:0 0 0 4px rgba(62,224,176,.18);flex:0 0 auto}
+.k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5d8b83;font-weight:800;margin:0 0 2px}
+.ar .k{text-transform:none;letter-spacing:0}
+.v{margin:0;font-size:14px;font-weight:600}
+.v a{color:inherit;text-decoration:none;border-bottom:1px solid var(--mint)}
+.v small{display:block;font-weight:400;font-size:12px;color:var(--ink2);margin-top:2px}
+</style>
+<style>
 .topband{background:var(--ink);color:#eafffb;padding:18px 0 20px}
 .topband .grid{display:grid;gap:14px}
-@media(min-width:860px){.topband .grid{grid-template-columns:1.1fr 1.2fr .8fr;align-items:center;gap:24px}}
-.open{display:flex;align-items:center;gap:10px}
-.dot{width:11px;height:11px;border-radius:50%;background:#3ee0b0;box-shadow:0 0 0 5px rgba(62,224,176,.18);flex:0 0 auto}
-.open b{font-size:clamp(20px,5.4vw,27px);line-height:1.15;letter-spacing:-.01em}
-.open .ar{display:block;font-size:13px;color:#a9d8cf;margin-top:3px;font-weight:600}
-.addr{font-size:13.5px;color:#cbeae4;border-inline-start:2px solid var(--mint);padding-inline-start:12px}
-.addr .ar{display:block;margin-top:4px;font-size:12.5px;color:#9ecfc6}
-.tel{display:flex;flex-direction:column;gap:4px}
-.tel a{color:#fff;text-decoration:none;font-weight:800;font-size:clamp(18px,4.6vw,22px)}
-.tel small{color:#9ecfc6;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+@media(min-width:880px){.topband .grid{grid-template-columns:1fr 1fr;gap:26px}}
+.hoursbig{display:flex;gap:11px;align-items:flex-start}
+.hoursbig b{display:block;font-size:clamp(20px,5.2vw,26px);line-height:1.15;letter-spacing:-.01em}
+.hoursbig .ar{display:block;font-size:12.5px;color:#a9d8cf;margin-top:4px;font-weight:600}
+.who{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:800;margin:0 0 5px}
+.who .ar{letter-spacing:0;text-transform:none;font-size:11.5px}
+.blk{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;margin-top:12px}
+@media(min-width:880px){.blk{border-top:0;padding-top:0;margin-top:0;border-inline-start:1px solid rgba(255,255,255,.18);padding-inline-start:20px}}
+.blk .v{color:#eafffb}.blk .v small{color:#9ecfc6}
+.blk .k{color:#8fc4ba}
 header{padding:14px 0;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px}
 .mark{width:40px;height:40px;border-radius:11px;background:var(--mint);display:grid;place-items:center;font-weight:800;font-size:14px}
 .names strong{display:block;font-size:15.5px;font-weight:800;line-height:1.2}
 .names span{font-size:12px;color:var(--ink2)}
-.hero{padding:26px 0 6px}
+.hero{padding:24px 0 6px}
 .hero h1{font-size:clamp(24px,6vw,38px);line-height:1.16;margin:0 0 10px;letter-spacing:-.01em}
 .hero h1 .ar{display:block;font-size:.8em;font-weight:700;margin-top:4px}
 .hero p{margin:0;color:var(--ink2);font-size:15px;max-width:58ch}
 .hero p.ar{display:block;margin-top:6px;font-size:13.5px}
-.tiles{display:grid;gap:12px;margin:24px 0 0}
+.tiles{display:grid;gap:12px;margin:22px 0 0}
 @media(min-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}}
 .tile{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:14px}
 .tile h3{margin:0 0 6px;font-size:14.5px}
@@ -51,37 +60,35 @@ header{padding:14px 0;border-bottom:1px solid var(--line)}
 .col{padding:16px}
 .col+.col{border-top:1px solid var(--line)}
 @media(min-width:820px){.col+.col{border-top:0;border-inline-start:1px solid var(--line)}}
-.row{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row{display:grid;grid-template-columns:1fr;gap:2px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .row:last-child{border-bottom:0}
-.k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5d8b83;font-weight:700;margin:0 0 2px}
-.ar .k{text-transform:none;letter-spacing:0;font-size:11.5px}
-.v{margin:0;font-size:14.5px;font-weight:600}
-.v a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--mint)}
-.v small{display:block;font-weight:400;font-size:12.5px;color:var(--ink2);margin-top:2px}
-footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0 38px;color:#5d8b83;font-size:12px}
-footer p{margin:0 0 5px}
-</style>
-</head>
+</style></head>
 <body>
 <div class="ribbon">معاينة مقترحة · Aperçu proposé — <b>maquette / نموذج</b> — غير رسمي · non officiel</div>
 
 <section class="topband">
   <div class="wrap grid">
-    <div class="open">
-      <span class="dot"></span>
-      <b>Ouvert 24h/24 · 7j/7
-        <span class="ar" dir="rtl" lang="ar">مفتوح 24 ساعة على 24 · طوال أيام الأسبوع</span>
-      </b>
+    <div class="hoursbig">
+      <span class="dot" style="margin-top:7px"></span>
+      <div>
+        <p class="who">Accueil 24h/24 · استقبال 24 ساعة</p>
+        <b>Ouvert 24h/24, 7j/7 — Laboratoire IBNSINA
+          <span class="ar" dir="rtl" lang="ar">مفتوح 24 ساعة على 24، طوال أيام الأسبوع — مختبر ابن سينا</span>
+        </b>
+        <p class="v" style="margin-top:8px">39 avenue Ibn Sina, Agdal — Rabat
+          <span class="ar" dir="rtl" lang="ar" style="display:block;font-size:12.5px">39 شارع ابن سينا، أگدال — الرباط</span>
+        </p>
+        <p class="v" style="margin-top:6px"><a href="tel:+212537681838">05 37 68 18 38</a></p>
+      </div>
     </div>
-    <div class="addr">
-      Rue Beyrouth, immeuble Essada — entrée 4, 1<sup>er</sup> étage, Rabat
-      <span class="ar" dir="rtl" lang="ar">شارع بيروت، عمارة السعادة — المدخل 4، الطابق الأول، الرباط</span>
-    </div>
-    <div class="tel">
-      <small>Laboratoire · المختبر</small>
-      <a href="tel:+212537720835">05 37 72 08 35</a>
-      <small>Urgences · المستعجل</small>
-      <a href="tel:+212666101012">06 66 10 10 12</a>
+    <div class="blk">
+      <p class="who">Laboratoire BIOLAB · مختبر بيولاب</p>
+      <p class="v">Rue Beyrouth, immeuble Essada — entrée 4, 1<sup>er</sup> étage, Rabat
+        <span class="ar" dir="rtl" lang="ar" style="display:block;font-size:12.5px">شارع بيروت، عمارة السعادة — المدخل 4، الطابق الأول، الرباط</span>
+      </p>
+      <p class="v" style="margin-top:6px"><a href="tel:+212537720835">05 37 72 08 35</a>
+        <small>Horaires d'ouverture à confirmer par téléphone · <span class="ar" dir="rtl" lang="ar">ساعات العمل تُؤكَّد بالهاتف</span></small>
+      </p>
     </div>
   </div>
 </section>
@@ -101,45 +108,32 @@ footer p{margin:0 0 5px}
     <h1>Analyses médicales à Rabat, jour et nuit.
       <span class="ar" dir="rtl" lang="ar">تحاليل طبية في الرباط، ليلاً ونهاراً.</span>
     </h1>
-    <p>Laboratoire de biologie médicale et cytogénétique depuis 1983. Prélèvement au laboratoire ou à domicile, résultats validés par nos biologistes.</p>
-    <p class="ar" dir="rtl" lang="ar">مختبر للتحاليل الطبية والوراثة الخلوية منذ 1983. سحب العينات في المختبر أو في المنزل، ونتائج مصادق عليها من أطبائنا البيولوجيين.</p>
+    <p>Laboratoire de biologie médicale et cytogénétique depuis 1983. Les analyses sont réalisées sur le plateau technique du Laboratoire IBNSINA, avec des résultats validés par nos biologistes.</p>
+    <p class="ar" dir="rtl" lang="ar">مختبر للتحاليل الطبية والوراثة الخلوية منذ 1983. تُجرى التحاليل على المنصة التقنية لمختبر ابن سينا، ونتائج مصادق عليها من أطبائنا البيولوجيين.</p>
   </div>
 
   <div class="tiles">
-    <div class="tile">
-      <h3>Avant de venir<span class="ar" dir="rtl" lang="ar">قبل الحضور</span></h3>
-      <p>Ordonnance et pièce d'identité. Une ordonnance est valable 12 mois.</p>
-      <p class="ar" dir="rtl" lang="ar">الوصفة الطبية وبطاقة الهوية. الوصفة صالحة 12 شهراً.</p>
-    </div>
-    <div class="tile">
-      <h3>À jeun si nécessaire<span class="ar" dir="rtl" lang="ar">الصيام عند الحاجة</span></h3>
-      <p>Glycémie, bilan lipidique. En cas de doute, appelez-nous, à toute heure.</p>
-      <p class="ar" dir="rtl" lang="ar">السكر والدهون. عند الشك اتصلوا بنا، في أي وقت.</p>
-    </div>
-    <div class="tile">
-      <h3>Vos résultats<span class="ar" dir="rtl" lang="ar">نتائجكم</span></h3>
-      <p>Analyses courantes le jour même, urgences en une heure environ.</p>
-      <p class="ar" dir="rtl" lang="ar">التحاليل العادية في نفس اليوم، والمستعجلة في حوالي ساعة.</p>
-    </div>
+    <div class="tile"><h3>Avant de venir<span class="ar" dir="rtl" lang="ar">قبل الحضور</span></h3><p>Ordonnance et pièce d'identité. Une ordonnance est valable 12 mois.</p><p class="ar" dir="rtl" lang="ar">الوصفة الطبية وبطاقة الهوية. الوصفة صالحة 12 شهراً.</p></div>
+    <div class="tile"><h3>À jeun si nécessaire<span class="ar" dir="rtl" lang="ar">الصيام عند الحاجة</span></h3><p>Glycémie, bilan lipidique. En cas de doute, appelez-nous.</p><p class="ar" dir="rtl" lang="ar">السكر والدهون. عند الشك اتصلوا بنا.</p></div>
+    <div class="tile"><h3>Vos résultats<span class="ar" dir="rtl" lang="ar">نتائجكم</span></h3><p>Analyses courantes le jour même, urgences en une heure environ.</p><p class="ar" dir="rtl" lang="ar">التحاليل العادية في نفس اليوم، والمستعجلة في حوالي ساعة.</p></div>
   </div>
 
   <section class="card">
-    <h2><span>Horaires &amp; contact</span><span class="ar" dir="rtl" lang="ar">ساعات العمل والاتصال</span></h2>
+    <h2><span>Les deux adresses</span><span class="ar" dir="rtl" lang="ar">العنوانان</span></h2>
     <div class="cols">
       <div class="col">
-        <div class="row"><span>🕐</span><div><p class="k">Horaires</p><p class="v">Ouvert 24h/24, 7j/7<small>Y compris les jours fériés et les week-ends.</small></p></div></div>
-        <div class="row"><span>📍</span><div><p class="k">Adresse</p><p class="v">Rue Beyrouth, immeuble Essada<br>Entrée 4, 1<sup>er</sup> étage — Rabat</p></div></div>
-        <div class="row"><span>☎</span><div><p class="k">Téléphone</p><p class="v"><a href="tel:+212537720835">05 37 72 08 35</a><small>Urgences : <a href="tel:+212666101012">06 66 10 10 12</a><br>Prélèvement à domicile : <a href="tel:+212637655925">06 37 65 59 25</a></small></p></div></div>
+        <div class="row"><p class="k">Laboratoire IBNSINA — accueil 24h/24</p><p class="v">39 avenue Ibn Sina, Agdal — Rabat<small>Ouvert 24h/24, 7j/7, y compris les jours fériés · <a href="tel:+212537681838">05 37 68 18 38</a></small></p></div>
+        <div class="row"><p class="k">Laboratoire BIOLAB</p><p class="v">Rue Beyrouth, immeuble Essada<br>Entrée 4, 1<sup>er</sup> étage — Rabat<small><a href="tel:+212537720835">05 37 72 08 35</a> · horaires d'ouverture à confirmer par téléphone</small></p></div>
+        <div class="row"><p class="k">Urgences · Prélèvement à domicile</p><p class="v"><a href="tel:+212666101012">06 66 10 10 12</a><small>Domicile : <a href="tel:+212637655925">06 37 65 59 25</a></small></p></div>
       </div>
       <div class="col ar" dir="rtl" lang="ar">
-        <div class="row"><span>🕐</span><div><p class="k">ساعات العمل</p><p class="v">مفتوح 24 ساعة على 24، طوال أيام الأسبوع<small>بما فيها أيام العطل والأعياد.</small></p></div></div>
-        <div class="row"><span>📍</span><div><p class="k">العنوان</p><p class="v">شارع بيروت، عمارة السعادة<br>المدخل 4، الطابق الأول — الرباط</p></div></div>
-        <div class="row"><span>☎</span><div><p class="k">الهاتف</p><p class="v"><a href="tel:+212537720835" dir="ltr">05 37 72 08 35</a><small>الحالات المستعجلة: <a href="tel:+212666101012" dir="ltr">06 66 10 10 12</a><br>سحب في المنزل: <a href="tel:+212637655925" dir="ltr">06 37 65 59 25</a></small></p></div></div>
+        <div class="row"><p class="k">مختبر ابن سينا — استقبال 24 ساعة</p><p class="v">39 شارع ابن سينا، أگدال — الرباط<small>مفتوح 24 ساعة على 24، طوال الأسبوع بما فيها الأعياد · <a href="tel:+212537681838" dir="ltr">05 37 68 18 38</a></small></p></div>
+        <div class="row"><p class="k">مختبر بيولاب</p><p class="v">شارع بيروت، عمارة السعادة<br>المدخل 4، الطابق الأول — الرباط<small><a href="tel:+212537720835" dir="ltr">05 37 72 08 35</a> · ساعات العمل تُؤكَّد بالهاتف</small></p></div>
+        <div class="row"><p class="k">المستعجل · سحب في المنزل</p><p class="v"><a href="tel:+212666101012" dir="ltr">06 66 10 10 12</a><small>المنزل: <a href="tel:+212637655925" dir="ltr">06 37 65 59 25</a></small></p></div>
       </div>
     </div>
   </section>
 </main>
-
 <footer class="wrap">
   <p><b>معاينة مقترحة</b> — صفحة نموذجية أُعدّت لعرض الفكرة فقط، وليست الموقع الرسمي لمختبر بيولاب، ولا تُلزم المختبر بشيء.</p>
   <p><b>Aperçu proposé</b> — maquette préparée pour montrer l'idée seulement. Ce n'est pas le site officiel du Laboratoire BIOLAB et elle n'engage le laboratoire à rien.</p>
