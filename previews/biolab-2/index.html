@@ -9,21 +9,30 @@
 <style>
 :root{--mint:#7FE4D3;--ink:#13302B;--ink2:#1f4a42;--paper:#fff;--wash:#f2fbf9;--line:#d9eeea}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
 [lang="ar"],.ar{font-family:"Noto Kufi Arabic","Public Sans",sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
 .ribbon{background:#0d241f;color:#cfeee8;font-size:12px;padding:7px 16px;text-align:center}
 .ribbon b{color:var(--mint)}
-header{padding:16px 0 14px}
-.brand{display:flex;align-items:center;gap:12px;justify-content:space-between}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0 38px;color:#5d8b83;font-size:12px}
+footer p{margin:0 0 5px}
+.dot{width:10px;height:10px;border-radius:50%;background:#3ee0b0;box-shadow:0 0 0 4px rgba(62,224,176,.18);flex:0 0 auto}
+.k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5d8b83;font-weight:800;margin:0 0 2px}
+.ar .k{text-transform:none;letter-spacing:0}
+.v{margin:0;font-size:14px;font-weight:600}
+.v a{color:inherit;text-decoration:none;border-bottom:1px solid var(--mint)}
+.v small{display:block;font-weight:400;font-size:12px;color:var(--ink2);margin-top:2px}
+</style>
+<style>
+header{padding:16px 0 12px}
+.brand{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
 .brandleft{display:flex;align-items:center;gap:12px}
 .mark{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-weight:800;font-size:14px}
 .names strong{display:block;font-size:16px;font-weight:800;line-height:1.2}
 .names span{font-size:12px;color:var(--ink2)}
-.badge{font-size:11.5px;font-weight:700;color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap}
-/* B: credibility leads */
-.hero{padding:14px 0 4px;border-top:1px solid var(--line)}
-.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#5d8b83;font-weight:700;margin:14px 0 10px}
+.badge{font-size:11.5px;font-weight:700;background:var(--wash);border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.hero{padding:12px 0 4px;border-top:1px solid var(--line)}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#5d8b83;font-weight:800;margin:14px 0 10px}
 .hero h1{font-size:clamp(25px,6.2vw,40px);line-height:1.13;margin:0 0 12px;letter-spacing:-.015em;max-width:22ch}
 .hero h1 em{font-style:normal;background:linear-gradient(transparent 64%,var(--mint) 64%)}
 .hero .ar{display:block;font-size:.62em;font-weight:700;margin-top:10px;line-height:1.5}
@@ -35,35 +44,28 @@ header{padding:16px 0 14px}
 .proof b{display:block;font-size:15px}
 .proof span{font-size:12.5px;color:var(--ink2)}
 .proof .ar{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
-/* hours sit right under the credibility block */
 .hours{margin:24px 0 0;background:var(--ink);color:#eafffb;border-radius:16px;padding:18px 16px}
-.hours .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.dot{width:10px;height:10px;border-radius:50%;background:#3ee0b0;box-shadow:0 0 0 4px rgba(62,224,176,.18)}
-.hours .big{font-size:clamp(18px,4.6vw,22px);font-weight:800;line-height:1.2}
-.hours .big .ar{display:block;font-size:13px;font-weight:600;color:#a9d8cf;margin-top:3px}
+.hours .top{display:flex;gap:10px;align-items:flex-start}
+.hours .top b{font-size:clamp(17px,4.4vw,21px);line-height:1.2}
+.hours .top .ar{display:block;font-size:12.5px;font-weight:600;color:#a9d8cf;margin-top:3px}
+.hours .lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8fc4ba;font-weight:800;margin:0 0 3px}
+.hours .ar .lbl{text-transform:none;letter-spacing:0}
 .hours .grid{display:grid;gap:12px;margin-top:14px}
 @media(min-width:760px){.hours .grid{grid-template-columns:1fr 1fr}}
 .hours .cell{border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
-.hours .cell:first-child{border-top:0;padding-top:0}
-@media(min-width:760px){.hours .cell:nth-child(2){border-top:0;padding-top:0}}
-.hours .lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8fc4ba;font-weight:700;margin:0 0 3px}
-.hours .ar .lbl{text-transform:none;letter-spacing:0}
 .hours .val{margin:0;font-size:14px;font-weight:600}
 .hours .val a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(127,228,211,.6)}
-.hours .val small{display:block;font-weight:400;color:#9ecfc6;font-size:12px;margin-top:2px}
-.analyses{margin:28px 0 0}
+.hours .val small{display:block;font-weight:400;color:#9ecfc6;font-size:12px;margin-top:3px}
+.analyses{margin:26px 0 0}
 .analyses h2{font-size:18px;margin:0 0 4px}
-.analyses h2 .ar{display:block;font-size:13.5px;color:var(--ink2);font-weight:600;margin-top:2px}
+.analyses h2 .ar{display:block;font-size:13.5px;color:var(--ink2);font-weight:600}
 .analyses ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
 @media(min-width:720px){.analyses ul{grid-template-columns:repeat(3,1fr)}}
 .analyses li{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px}
 .analyses li b{display:block;font-size:14px}
 .analyses li span{color:var(--ink2);font-size:12.5px}
 .analyses li .ar{display:block;color:var(--ink2);font-size:12.5px;margin-top:4px}
-footer{margin-top:32px;border-top:1px solid var(--line);padding:16px 0 38px;color:#5d8b83;font-size:12px}
-footer p{margin:0 0 5px}
-</style>
-</head>
+</style></head>
 <body>
 <div class="ribbon">معاينة مقترحة · Aperçu proposé — <b>maquette / نموذج</b> — غير رسمي · non officiel</div>
 
@@ -71,12 +73,9 @@ footer p{margin:0 0 5px}
   <div class="brand">
     <div class="brandleft">
       <div class="mark">BL</div>
-      <div class="names">
-        <strong>Laboratoire BIOLAB</strong>
-        <span class="ar" dir="rtl" lang="ar">مختبر بيولاب للتحاليل الطبية</span>
-      </div>
+      <div class="names"><strong>Laboratoire BIOLAB</strong><span class="ar" dir="rtl" lang="ar">مختبر بيولاب للتحاليل الطبية</span></div>
     </div>
-    <span class="badge">Ouvert 24h/24 · مفتوح 24 ساعة</span>
+    <span class="badge">IBNSINA : 24h/24 · ابن سينا</span>
   </div>
 </header>
 
@@ -86,9 +85,8 @@ footer p{margin:0 0 5px}
     <h1>Depuis 1983, <em>les biologistes d'IBNSINA</em> à Rabat.
       <span class="ar" dir="rtl" lang="ar">منذ 1983، أطباء بيولوجيون من مختبر ابن سينا في الرباط.</span>
     </h1>
-    <p>Analyses réalisées sur le plateau technique d'IBNSINA : mêmes automates, mêmes contrôles qualité, mêmes délais. Prélèvement au laboratoire ou à domicile.</p>
+    <p>Analyses réalisées sur le plateau technique du Laboratoire IBNSINA : mêmes automates, mêmes contrôles qualité, mêmes délais. Prélèvement au laboratoire ou à domicile.</p>
     <p class="ar" dir="rtl" lang="ar">التحاليل تُجرى على المنصة التقنية لمختبر ابن سينا: نفس الأجهزة ونفس مراقبة الجودة ونفس المدد. سحب العينات في المختبر أو في المنزل.</p>
-
     <div class="proof">
       <div><b>1983</b><span>Laboratoire créé à Rabat</span><span class="ar" dir="rtl" lang="ar">تأسّس المختبر في الرباط</span></div>
       <div><b>Biologistes</b><span>Résultats validés par nos médecins biologistes</span><span class="ar" dir="rtl" lang="ar">النتائج مصادق عليها من أطبائنا البيولوجيين</span></div>
@@ -98,31 +96,27 @@ footer p{margin:0 0 5px}
 
   <section class="hours">
     <div class="top">
-      <span class="dot"></span>
-      <span class="big">Ouvert 24h/24, 7j/7
-        <span class="ar" dir="rtl" lang="ar">مفتوح 24 ساعة على 24، طوال أيام الأسبوع</span>
-      </span>
+      <span class="dot" style="margin-top:6px"></span>
+      <b>Accueil 24h/24, 7j/7 — Laboratoire IBNSINA
+        <span class="ar" dir="rtl" lang="ar">استقبال 24 ساعة على 24، طوال الأسبوع — مختبر ابن سينا</span>
+      </b>
     </div>
     <div class="grid">
       <div class="cell">
-        <p class="lbl">Adresse</p>
-        <p class="val">Rue Beyrouth, immeuble Essada<br>Entrée 4, 1<sup>er</sup> étage — Rabat</p>
+        <p class="lbl">IBNSINA — 39 avenue Ibn Sina, Agdal</p>
+        <p class="val">Ouvert 24h/24, 7j/7, jours fériés compris<small><a href="tel:+212537681838">05 37 68 18 38</a></small></p>
       </div>
       <div class="cell">
-        <p class="lbl">Téléphone</p>
-        <p class="val"><a href="tel:+212537720835">05 37 72 08 35</a>
-          <small>Urgences : <a href="tel:+212666101012">06 66 10 10 12</a> · Domicile : <a href="tel:+212637655925">06 37 65 59 25</a></small>
-        </p>
+        <p class="lbl">BIOLAB — Rue Beyrouth, immeuble Essada</p>
+        <p class="val">Entrée 4, 1<sup>er</sup> étage — Rabat<small><a href="tel:+212537720835">05 37 72 08 35</a> · horaires d'ouverture à confirmer par téléphone</small></p>
       </div>
       <div class="cell ar" dir="rtl" lang="ar">
-        <p class="lbl">العنوان</p>
-        <p class="val">شارع بيروت، عمارة السعادة<br>المدخل 4، الطابق الأول — الرباط</p>
+        <p class="lbl">ابن سينا — 39 شارع ابن سينا، أگدال</p>
+        <p class="val">مفتوح 24 ساعة على 24، بما فيها الأعياد<small><a href="tel:+212537681838" dir="ltr">05 37 68 18 38</a></small></p>
       </div>
       <div class="cell ar" dir="rtl" lang="ar">
-        <p class="lbl">الهاتف</p>
-        <p class="val"><a href="tel:+212537720835" dir="ltr">05 37 72 08 35</a>
-          <small>المستعجل: <a href="tel:+212666101012" dir="ltr">06 66 10 10 12</a> · المنزل: <a href="tel:+212637655925" dir="ltr">06 37 65 59 25</a></small>
-        </p>
+        <p class="lbl">بيولاب — شارع بيروت، عمارة السعادة</p>
+        <p class="val">المدخل 4، الطابق الأول — الرباط<small><a href="tel:+212537720835" dir="ltr">05 37 72 08 35</a> · ساعات العمل تُؤكَّد بالهاتف</small></p>
       </div>
     </div>
   </section>
@@ -136,7 +130,6 @@ footer p{margin:0 0 5px}
     </ul>
   </section>
 </main>
-
 <footer class="wrap">
   <p><b>معاينة مقترحة</b> — صفحة نموذجية أُعدّت لعرض الفكرة فقط، وليست الموقع الرسمي لمختبر بيولاب، ولا تُلزم المختبر بشيء.</p>
   <p><b>Aperçu proposé</b> — maquette préparée pour montrer l'idée seulement. Ce n'est pas le site officiel du Laboratoire BIOLAB et elle n'engage le laboratoire à rien.</p>
