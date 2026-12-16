@@ -832,6 +832,56 @@ html[lang="ar"] .trade-table thead th {
   font-variant-numeric: tabular-nums;
 }
 
+.tlabel {
+  display: none;
+}
+
+/* A four-column table has no honest phone layout, so on a phone each row
+   becomes its own block with the column name beside the value. */
+@media (max-width: 639px) {
+  .trade-table,
+  .trade-table tbody,
+  .trade-table tr,
+  .trade-table td {
+    display: block;
+    width: 100%;
+  }
+  .trade-table {
+    border: 0;
+    background: transparent;
+  }
+  .trade-table thead {
+    display: none;
+  }
+  .trade-table tr {
+    border: 1px solid var(--d-line);
+    border-radius: 8px;
+    background: var(--d-surface);
+    margin-block-end: 10px;
+    padding-block: 8px;
+  }
+  .trade-table td,
+  .trade-table td:nth-child(2),
+  .trade-table td:nth-child(3) {
+    border: 0;
+    white-space: normal;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 4px 14px;
+  }
+  .trade-table td:first-child {
+    font-weight: 600;
+    font-size: 15.5px;
+    padding-block-end: 8px;
+  }
+  .tlabel {
+    display: inline;
+    color: var(--d-muted);
+    font-size: 13px;
+  }
+}
+
 .trade-steps {
   display: grid;
   gap: 14px;
