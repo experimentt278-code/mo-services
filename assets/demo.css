@@ -89,6 +89,7 @@ body[data-page="estate"] {
 
 .d-brand {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 10px;
   font-weight: 700;
@@ -329,6 +330,12 @@ html[lang="ar"] .d-kicker {
 
 .d-foot a {
   color: var(--d-ink);
+}
+
+@media (max-width: 559px) {
+  .d-nav .d-cta {
+    display: none;
+  }
 }
 
 @media (min-width: 760px) {
