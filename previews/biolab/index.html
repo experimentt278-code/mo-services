@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aperçu — Laboratoire BIOLAB Rabat : horaires et contact / معاينة: ساعات العمل والاتصال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mint:#7FE4D3;
+    --ink:#13302B;
+    --ink-2:#1f4a42;
+    --paper:#ffffff;
+    --wash:#f2fbf9;
+    --line:#d9eeea;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.55;
+  }
+  [lang="ar"], .ar{font-family:"Noto Kufi Arabic","Public Sans",system-ui,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+  .ribbon{
+    background:var(--ink);color:#cfeee8;font-size:12.5px;letter-spacing:.02em;
+    padding:8px 18px;text-align:center;
+  }
+  .ribbon b{color:var(--mint)}
+
+  header.site{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .mark{
+    width:44px;height:44px;border-radius:12px;flex:0 0 auto;
+    background:var(--mint);color:var(--ink);
+    display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.04em;
+  }
+  .names{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .names strong{font-size:16px;font-weight:800}
+  .names span{font-size:12.5px;color:var(--ink-2)}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+    background:var(--wash);border:1px solid var(--line);color:var(--ink);
+    border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#12a37f;box-shadow:0 0 0 4px rgba(18,163,127,.15)}
+
+  .hero{padding:34px 0 8px}
+  .hero h1{
+    font-size:clamp(26px,6.4vw,42px);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.01em;
+  }
+  .hero h1 .ar{display:block;font-size:.82em;margin-top:6px;font-weight:700}
+  .hero p{margin:0;color:var(--ink-2);max-width:60ch;font-size:15.5px}
+  .hero p.ar{display:block;margin-top:8px;font-size:14.5px}
+
+  /* the block the client asked for: hours beside the address and the phone */
+  .card{
+    margin:26px 0 0;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--paper);overflow:hidden;
+    box-shadow:0 10px 30px rgba(19,48,43,.06);
+  }
+  .card .head{
+    display:flex;align-items:center;gap:10px;
+    background:var(--mint);color:var(--ink);padding:12px 16px;font-weight:800;font-size:14px;
+    letter-spacing:.01em;
+  }
+  .card .head .spacer{flex:1}
+  .card .head .ar{font-size:13.5px}
+  .grid{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:820px){ .grid{grid-template-columns:1fr 1fr} }
+  .col{padding:18px 16px}
+  .col + .col{border-top:1px solid var(--line)}
+  @media(min-width:820px){
+    .col + .col{border-top:0;border-inline-start:1px solid var(--line)}
+  }
+  .row{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0}
+  .ico{width:22px;height:22px;color:var(--ink-2);margin-top:2px}
+  .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#5d8b83;font-weight:700;margin:0 0 2px}
+  .col.ar .k{text-transform:none;letter-spacing:0;font-size:12px}
+  .v{margin:0;font-size:15px;font-weight:600}
+  .v a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--mint)}
+  .v small{display:block;font-weight:400;color:var(--ink-2);font-size:13px;margin-top:2px}
+  .hours .v{font-size:17px}
+  .hours .v b{background:linear-gradient(transparent 62%, var(--mint) 62%);padding:0 2px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px 18px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:46px;padding:0 18px;border-radius:12px;text-decoration:none;
+    font-weight:700;font-size:14.5px;border:1px solid var(--ink);
+  }
+  .btn.primary{background:var(--ink);color:#eafffb}
+  .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+
+  .strip{margin:30px 0 0;display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:720px){ .strip{grid-template-columns:repeat(3,1fr)} }
+  .tile{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--wash)}
+  .tile h3{margin:0 0 6px;font-size:14.5px}
+  .tile h3 .ar{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-top:2px}
+  .tile p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .tile p.ar{display:block;margin-top:6px;font-size:13px}
+
+  footer{margin:34px 0 0;border-top:1px solid var(--line);padding:18px 0 40px;color:#5d8b83;font-size:12.5px}
+  footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+
+<div class="ribbon">معاينة مقترحة · Aperçu proposé — <b>maquette / نموذج</b> — غير رسمي · non officiel</div>
+
+<header class="site">
+  <div class="wrap bar">
+    <div class="brand">
+      <div class="mark">BL</div>
+      <div class="names">
+        <strong>Laboratoire BIOLAB</strong>
+        <span class="ar" dir="rtl" lang="ar">مختبر بيولاب للتحاليل الطبية</span>
+      </div>
+    </div>
+    <div class="pill"><span class="dot"></span>24h/24 · 7j/7</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>
+      Analyses médicales à Rabat, jour et nuit.
+      <span class="ar" dir="rtl" lang="ar">تحاليل طبية في الرباط، ليلاً ونهاراً.</span>
+    </h1>
+    <p>Laboratoire de biologie médicale et cytogénétique depuis 1983. Prélèvement au laboratoire ou à domicile, résultats validés par nos biologistes.</p>
+    <p class="ar" dir="rtl" lang="ar">مختبر للتحاليل الطبية والوراثة الخلوية منذ 1983. سحب العينات في المختبر أو في المنزل، ونتائج مصادق عليها من أطبائنا البيولوجيين.</p>
+  </section>
+
+  <!-- Hours, address and phone in one block, in both languages -->
+  <section class="card" aria-labelledby="horaires">
+    <div class="head">
+      <span id="horaires">Horaires &amp; contact</span>
+      <span class="spacer"></span>
+      <span class="ar" dir="rtl" lang="ar">ساعات العمل والاتصال</span>
+    </div>
+
+    <div class="grid">
+      <!-- French -->
+      <div class="col">
+        <div class="row hours">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div>
+            <p class="k">Horaires</p>
+            <p class="v"><b>Ouvert 24h/24, 7j/7</b><small>Y compris les jours fériés et les week-ends.</small></p>
+          </div>
+        </div>
+        <div class="row">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div>
+            <p class="k">Adresse</p>
+            <p class="v">Rue Beyrouth, immeuble Essada<br>Entrée 4, 1<sup>er</sup> étage — Rabat</p>
+          </div>
+        </div>
+        <div class="row">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
+          <div>
+            <p class="k">Téléphone</p>
+            <p class="v"><a href="tel:+212537720835">05 37 72 08 35</a><small>Urgences : <a href="tel:+212666101012">06 66 10 10 12</a> · Prélèvement à domicile : <a href="tel:+212637655925">06 37 65 59 25</a></small></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arabic -->
+      <div class="col ar" dir="rtl" lang="ar">
+        <div class="row hours">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div>
+            <p class="k">ساعات العمل</p>
+            <p class="v"><b>مفتوح 24 ساعة على 24، طوال أيام الأسبوع</b><small>بما فيها أيام العطل والأعياد.</small></p>
+          </div>
+        </div>
+        <div class="row">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <div>
+            <p class="k">العنوان</p>
+            <p class="v">شارع بيروت، عمارة السعادة<br>المدخل 4، الطابق الأول — الرباط</p>
+          </div>
+        </div>
+        <div class="row">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>
+          <div>
+            <p class="k">الهاتف</p>
+            <p class="v"><a href="tel:+212537720835" dir="ltr">05 37 72 08 35</a><small>الحالات المستعجلة: <a href="tel:+212666101012" dir="ltr">06 66 10 10 12</a> · سحب في المنزل: <a href="tel:+212637655925" dir="ltr">06 37 65 59 25</a></small></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Beyrouth+immeuble+Essada+Rabat" target="_blank" rel="noopener">Itinéraire · الاتجاهات</a>
+      <a class="btn ghost" href="https://laboratoire-ibnsina-rabat.com/resultats.php" target="_blank" rel="noopener">Mes résultats · نتائجي</a>
+      <a class="btn ghost" href="tel:+212537720835">Appeler · اتصل</a>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="tile">
+      <h3>Avant de venir<span class="ar" dir="rtl" lang="ar">قبل الحضور</span></h3>
+      <p>Ordonnance et pièce d'identité. Une ordonnance est valable 12 mois.</p>
+      <p class="ar" dir="rtl" lang="ar">الوصفة الطبية وبطاقة الهوية. الوصفة صالحة لمدة 12 شهراً.</p>
+    </div>
+    <div class="tile">
+      <h3>À jeun si nécessaire<span class="ar" dir="rtl" lang="ar">الصيام عند الحاجة</span></h3>
+      <p>Glycémie, bilan lipidique. En cas de doute, appelez-nous, à toute heure.</p>
+      <p class="ar" dir="rtl" lang="ar">السكر والدهون. عند الشك اتصلوا بنا، في أي وقت.</p>
+    </div>
+    <div class="tile">
+      <h3>Vos résultats<span class="ar" dir="rtl" lang="ar">نتائجكم</span></h3>
+      <p>Analyses courantes le jour même, urgences en une heure environ.</p>
+      <p class="ar" dir="rtl" lang="ar">التحاليل العادية في نفس اليوم، والمستعجلة في حوالي ساعة.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>معاينة مقترحة</b> — صفحة نموذجية أُعدّت لعرض الفكرة فقط، وليست الموقع الرسمي لمختبر بيولاب، ولا تُلزم المختبر بشيء.</p>
+    <p><b>Aperçu proposé</b> — maquette préparée pour montrer l'idée seulement. Ce n'est pas le site officiel du Laboratoire BIOLAB et elle n'engage le laboratoire à rien.</p>
+  </footer>
+</main>
+
+</body>
+</html>
