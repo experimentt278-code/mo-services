@@ -423,3 +423,29 @@ html[lang="ar"] .mailto__label {
     align-items: center;
   }
 }
+
+/* ---- /work/ index ------------------------------------------------------ */
+
+.hdr--plain {
+  position: static;
+  backdrop-filter: none;
+  background: transparent;
+}
+
+.hdr__link {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-block-end: 1px solid var(--line-strong);
+  padding-block-end: 2px;
+}
+
+.hdr__link:hover {
+  color: var(--ink);
+  border-block-end-color: var(--accent);
+}
+
+.section--first {
+  border-block-start: 0;
+  padding-block-start: 34px;
+}
