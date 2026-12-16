@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nour Dental — concept demo by mo</title>
+    <meta
+      name="description"
+      content="A concept demo of a bilingual dental clinic website: treatments, prices, hours and a two-step booking form. Built by mo as a design concept, not a client project."
+    />
+    <meta name="color-scheme" content="light" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/demo.css" />
+  </head>
+  <body data-page="dental">
+    <div class="demo-bar">
+      <div class="wrap demo-bar__in">
+        <span class="demo-bar__tag" data-i18n="bar.tag">Concept demo</span>
+        <span class="demo-bar__text" data-i18n="bar.text">
+          A design concept, not a client project.
+        </span>
+        <a href="../index.html" data-i18n="bar.back">Back to portfolio</a>
+        <div class="lang" role="group" aria-label="Language / اللغة">
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang__btn" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div class="d-wrap">
+        <nav class="d-nav" aria-label="Clinic">
+          <a class="d-brand" href="#top">
+            <span class="d-brand__dot" aria-hidden="true"></span>
+            <span data-i18n="dental.brand">Nour Dental</span>
+          </a>
+          <div class="d-links">
+            <a href="#treatments" data-i18n="dental.nav.treatments">Treatments</a>
+            <a href="#team" data-i18n="dental.nav.team">Doctors</a>
+            <a href="#hours" data-i18n="dental.nav.hours">Hours</a>
+            <a href="#book" data-i18n="dental.nav.book">Book</a>
+          </div>
+          <a class="d-cta" href="#book" data-i18n="dental.nav.cta">Book an appointment</a>
+        </nav>
+
+        <section class="d-hero" id="top">
+          <div>
+            <p class="d-kicker" data-i18n="dental.hero.kicker">Maadi, Cairo · Open 7 days</p>
+            <h1 data-i18n="dental.hero.title">Dentistry without the waiting room.</h1>
+            <p class="d-lede" data-i18n="dental.hero.lede">
+              A family clinic in Maadi with two chairs, four dentists and a booking page that
+              holds the slot while you fill in your name. Arabic and English, on the same page.
+            </p>
+            <div class="d-actions">
+              <a class="d-cta" href="#book" data-i18n="dental.hero.cta1">Book an appointment</a>
+              <a class="d-cta d-cta--line" href="tel:+20200000000" data-i18n="dental.hero.cta2">
+                Call the clinic
+              </a>
+            </div>
+          </div>
+
+          <div class="dental-hero__panel">
+            <div class="d-row">
+              <span data-i18n="dental.panel.1.k">Open today</span>
+              <span data-i18n="dental.panel.1.v">10:00 — 21:00</span>
+            </div>
+            <div class="d-row">
+              <span data-i18n="dental.panel.2.k">First visit</span>
+              <span data-i18n="dental.panel.2.v">30 minutes, check-up + plan</span>
+            </div>
+            <div class="d-row">
+              <span data-i18n="dental.panel.3.k">Emergency</span>
+              <span data-i18n="dental.panel.3.v">Same day, call first</span>
+            </div>
+            <div class="d-row">
+              <span data-i18n="dental.panel.4.k">Languages</span>
+              <span data-i18n="dental.panel.4.v">Arabic · English</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="d-section" id="treatments">
+        <div class="d-wrap">
+          <div class="d-section__head">
+            <p class="d-kicker" data-i18n="dental.tr.kicker">Treatments</p>
+            <h2 data-i18n="dental.tr.title">What we do, and what it costs</h2>
+          </div>
+          <div class="d-grid d-grid--3">
+            <article class="d-card">
+              <span class="dental-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 3c3 0 5 2 5 5 0 2-1 3-1 5s-1 8-2 8-1-4-2-4-1 4-2 4-2-6-2-8-1-3-1-5c0-3 2-5 5-5z" />
+                </svg>
+              </span>
+              <h3 data-i18n="dental.tr.1.t">Check-up and cleaning</h3>
+              <p data-i18n="dental.tr.1.d">
+                Examination, scale and polish, and a written plan if anything needs work.
+              </p>
+              <div class="d-row"><span data-i18n="dental.tr.1.price.k">From</span><span>450 EGP</span></div>
+            </article>
+
+            <article class="d-card">
+              <span class="dental-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 14l4-8 4 5 4-5 4 8-8 6z" />
+                </svg>
+              </span>
+              <h3 data-i18n="dental.tr.2.t">Whitening</h3>
+              <p data-i18n="dental.tr.2.d">
+                In-chair session, about an hour, with a shade check before and after.
+              </p>
+              <div class="d-row"><span data-i18n="dental.tr.2.price.k">From</span><span>2,800 EGP</span></div>
+            </article>
+
+            <article class="d-card">
+              <span class="dental-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 3v10M8 9l4 4 4-4M5 17h14v4H5z" />
+                </svg>
+              </span>
+              <h3 data-i18n="dental.tr.3.t">Implants</h3>
+              <p data-i18n="dental.tr.3.d">
+                Single tooth or several, with a scan first and a written timeline before you
+                decide.
+              </p>
+              <div class="d-row"><span data-i18n="dental.tr.3.price.k">From</span><span>18,000 EGP</span></div>
+            </article>
+
+            <article class="d-card">
+              <span class="dental-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M5 8h14M7 8v11h10V8M9 8V5h6v3" />
+                </svg>
+              </span>
+              <h3 data-i18n="dental.tr.4.t">Braces and aligners</h3>
+              <p data-i18n="dental.tr.4.d">
+                Metal, ceramic or clear aligners. The first assessment includes photos and a
+                cost range.
+              </p>
+              <div class="d-row"><span data-i18n="dental.tr.4.price.k">From</span><span>25,000 EGP</span></div>
+            </article>
+
+            <article class="d-card">
+              <span class="dental-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 5a4 4 0 014 4v1H8V9a4 4 0 014-4zM6 10h12v9H6z" />
+                </svg>
+              </span>
+              <h3 data-i18n="dental.tr.5.t">Children</h3>
+              <p data-i18n="dental.tr.5.d">
+                First visits kept short and calm, with a parent in the room.
+              </p>
+              <div class="d-row"><span data-i18n="dental.tr.5.price.k">From</span><span>350 EGP</span></div>
+            </article>
+
+            <article class="d-card">
+              <span class="dental-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z" />
+                </svg>
+              </span>
+              <h3 data-i18n="dental.tr.6.t">Root canal</h3>
+              <p data-i18n="dental.tr.6.d">
+                Usually one visit, with a local anaesthetic and a follow-up check two weeks
+                later.
+              </p>
+              <div class="d-row"><span data-i18n="dental.tr.6.price.k">From</span><span>3,200 EGP</span></div>
+            </article>
+          </div>
+          <p class="d-lede" style="margin-block-start: 18px; font-size: 14px" data-i18n="dental.tr.note">
+            Prices are a starting point for the demo. In a real clinic this table is edited by
+            the clinic, not by me.
+          </p>
+        </div>
+      </section>
+
+      <section class="d-section" id="team">
+        <div class="d-wrap">
+          <div class="d-section__head">
+            <p class="d-kicker" data-i18n="dental.team.kicker">The team</p>
+            <h2 data-i18n="dental.team.title">Who you will see</h2>
+          </div>
+          <div class="d-grid d-grid--2">
+            <article class="d-card">
+              <h3 data-i18n="dental.team.1.n">Dr. Nour El-Sayed</h3>
+              <p data-i18n="dental.team.1.r">
+                Implants and surgery. Arabic, English. Works Sunday to Thursday.
+              </p>
+            </article>
+            <article class="d-card">
+              <h3 data-i18n="dental.team.2.n">Dr. Karim Fahmy</h3>
+              <p data-i18n="dental.team.2.r">
+                Orthodontics and children. Arabic, English. Works Saturday to Wednesday.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="d-section" id="hours">
+        <div class="d-wrap">
+          <div class="d-section__head">
+            <p class="d-kicker" data-i18n="dental.hours.kicker">Visiting</p>
+            <h2 data-i18n="dental.hours.title">Hours and how to find us</h2>
+          </div>
+          <div class="d-grid d-grid--2">
+            <div class="d-card">
+              <table class="d-hours">
+                <tbody>
+                  <tr><th data-i18n="dental.day.sat">Saturday — Thursday</th><td>10:00 — 21:00</td></tr>
+                  <tr><th data-i18n="dental.day.fri">Friday</th><td data-i18n="dental.hours.closed">Closed</td></tr>
+                  <tr><th data-i18n="dental.day.emerg">Emergency line</th><td>24 hours</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-card">
+              <h3 data-i18n="dental.addr.title">The clinic</h3>
+              <p data-i18n="dental.addr.body">
+                14 Street 9, Maadi, Cairo. Two minutes from the metro, parking on the street.
+              </p>
+              <div class="d-row" style="margin-block-start: 12px">
+                <span data-i18n="dental.addr.note">A map opens here in a live site.</span>
+                <span>Maadi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="d-section" id="book">
+        <div class="d-wrap">
+          <div class="d-section__head">
+            <p class="d-kicker" data-i18n="dental.book.kicker">Booking</p>
+            <h2 data-i18n="dental.book.title">Two taps and the slot is yours</h2>
+          </div>
+          <form class="d-form" data-demo novalidate>
+            <label>
+              <span data-i18n="dental.form.name">Name</span>
+              <input type="text" name="name" autocomplete="name" data-i18n-attr="placeholder:dental.form.name.ph" placeholder="Your name" />
+            </label>
+            <label>
+              <span data-i18n="dental.form.phone">Phone or WhatsApp</span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" data-i18n-attr="placeholder:dental.form.phone.ph" placeholder="01X XXXX XXXX" />
+            </label>
+            <label>
+              <span data-i18n="dental.form.treatment">Treatment</span>
+              <select name="treatment">
+                <option data-i18n="dental.form.opt1">Check-up and cleaning</option>
+                <option data-i18n="dental.form.opt2">Whitening</option>
+                <option data-i18n="dental.form.opt3">Implant consultation</option>
+                <option data-i18n="dental.form.opt4">Braces assessment</option>
+                <option data-i18n="dental.form.opt5">Pain, today</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="dental.form.when">Preferred day</span>
+              <input type="date" name="day" />
+            </label>
+            <button type="submit" data-i18n="dental.form.send">Request the appointment</button>
+            <p class="form__note" hidden></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="d-foot">
+      <div class="d-wrap d-foot" style="border: 0; padding-inline: 0">
+        <span data-i18n="dental.foot.concept">Concept demo by mo. This clinic is invented.</span>
+        <a href="../index.html" data-i18n="bar.back">Back to portfolio</a>
+      </div>
+    </footer>
+
+    <script src="../assets/i18n.js"></script>
+    <script src="../assets/site.js"></script>
+  </body>
+</html>
