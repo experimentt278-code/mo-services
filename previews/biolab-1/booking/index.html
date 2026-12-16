@@ -14,7 +14,7 @@ body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);ba
 .wrap{max-width:820px;margin:0 auto;padding:0 16px}
 .ribbon{background:#0d241f;color:#cfeee8;font-size:12px;padding:7px 16px;text-align:center}
 .ribbon b{color:var(--mint)}
-.demo-note{background:#fff6e5;border-bottom:1px solid #f0dcb4;color:#6b4c14;font-size:12.5px;padding:9px 16px;text-align:center}
+.demo-note{position:sticky;top:0;z-index:20;background:#fff6e5;border-bottom:1px solid #f0dcb4;color:#6b4c14;font-size:12.5px;padding:9px 16px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}
 .demo-note b{color:#4a3309}
 header{padding:14px 0;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
@@ -97,6 +97,7 @@ footer p{margin:0 0 5px}
   <h1>Réserver un prélèvement.
     <span class="ar" dir="rtl" lang="ar">احجز موعد سحب.</span>
   </h1>
+  <p style="margin:6px 0 0;font-size:12.5px;font-weight:800;color:#8a5a00;letter-spacing:.02em">DÉMONSTRATION — aucun rendez-vous réel n'est créé · عرض تجريبي — لا يتم إنشاء أي موعد حقيقي</p>
   <p class="lede">Choisissez le type de prélèvement, un jour et une heure. Trois étapes, aucune attente au téléphone.
     <span class="ar" dir="rtl" lang="ar">اختاروا نوع السحب واليوم والساعة. ثلاث خطوات، دون انتظار على الهاتف.</span>
   </p>
@@ -130,13 +131,13 @@ footer p{margin:0 0 5px}
         <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="06 00 00 00 00">
       </div>
       <p class="err" id="err"></p>
-      <button class="confirm" id="confirm" disabled>Confirmer le créneau · تأكيد الموعد</button>
+      <button class="confirm" id="confirm" disabled>Confirmer — démonstration · تأكيد (تجريبي)</button>
     </div>
   </section>
 
   <section class="done" id="done" aria-live="polite">
     <h2>Créneau confirmé<span class="ar" dir="rtl" lang="ar">تم تأكيد الموعد</span></h2>
-    <div class="ref" id="ref">BIO-DEMO-0000</div>
+    <div class="ref" id="ref">DEMO-BIO-0000</div>
     <dl>
       <dt>Prélèvement</dt><dd id="d-svc">—</dd>
       <dt>Jour</dt><dd id="d-day">—</dd>
@@ -247,7 +248,7 @@ footer p{margin:0 0 5px}
   elConfirm.addEventListener("click", function(){
     elErr.textContent = "";
     if(!state.svc || !state.time){ elErr.textContent = "Choisissez un créneau."; return; }
-    var ref = "BIO-DEMO-" + Math.random().toString(36).slice(2,6).toUpperCase();
+    var ref = "DEMO-BIO-" + Math.random().toString(36).slice(2,6).toUpperCase();
     document.getElementById("ref").textContent = ref;
     document.getElementById("d-svc").textContent = SERVICES[state.svc].fr + " · " + SERVICES[state.svc].dur;
     document.getElementById("d-day").textContent = days[state.day].fr;
