@@ -33,6 +33,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* anchors land below the sticky header, not under it */
+[id] {
+  scroll-margin-block-start: 78px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
