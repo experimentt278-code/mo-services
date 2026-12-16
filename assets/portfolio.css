@@ -51,12 +51,10 @@ html[lang="ar"] .spec__title {
 }
 
 .spec__list li {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding-block: 9px;
+  display: grid;
+  gap: 1px;
+  padding-block: 10px;
   border-block-end: 1px dashed var(--line-strong);
-  font-size: 15px;
 }
 
 .spec__list li:last-child {
@@ -64,14 +62,25 @@ html[lang="ar"] .spec__title {
 }
 
 .spec__v {
-  margin-inline-start: auto;
-  text-align: end;
   font-weight: 600;
   color: var(--ink);
+  font-size: 15.5px;
+  text-wrap: pretty;
 }
 
 .spec__list li > span:first-child {
   color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+html[lang="ar"] .spec__list li > span:first-child {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .spec__note {
