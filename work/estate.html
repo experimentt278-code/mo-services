@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marsa Properties — concept demo by mo</title>
+    <meta
+      name="description"
+      content="A concept demo of a bilingual real estate website: listings with the numbers that matter, a viewing request, and a page that loads fast. Built by mo as a design concept, not a client project."
+    />
+    <meta name="color-scheme" content="light" />
+    <link rel="stylesheet" href="../assets/site.css" />
+    <link rel="stylesheet" href="../assets/demo.css" />
+  </head>
+  <body data-page="estate">
+    <div class="demo-bar">
+      <div class="wrap demo-bar__in">
+        <span class="demo-bar__tag" data-i18n="bar.tag">Concept demo</span>
+        <span class="demo-bar__text" data-i18n="bar.text">
+          A design concept, not a client project.
+        </span>
+        <a href="../index.html" data-i18n="bar.back">Back to portfolio</a>
+        <div class="lang" role="group" aria-label="Language / اللغة">
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang__btn" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div class="d-wrap">
+        <nav class="d-nav" aria-label="Agency">
+          <a class="d-brand" href="#top">
+            <span class="d-brand__dot" aria-hidden="true"></span>
+            <span data-i18n="estate.brand">Marsa Properties</span>
+          </a>
+          <div class="d-links">
+            <a href="#listings" data-i18n="estate.nav.listings">Listings</a>
+            <a href="#areas" data-i18n="estate.nav.areas">Areas</a>
+            <a href="#view" data-i18n="estate.nav.view">Viewing</a>
+          </div>
+          <a class="d-cta" href="#view" data-i18n="estate.nav.cta">Book a viewing</a>
+        </nav>
+
+        <section class="d-hero" id="top">
+          <div>
+            <p class="d-kicker" data-i18n="estate.hero.kicker">New Cairo · Fifth Settlement</p>
+            <h1 data-i18n="estate.hero.title">Apartments in New Cairo, priced in full.</h1>
+            <p class="d-lede" data-i18n="estate.hero.lede">
+              Every listing shows the size, the floor, the service charge and the payment plan
+              before you ask. No "price on request", no phone call to find out the address.
+            </p>
+            <div class="d-actions">
+              <a class="d-cta" href="#listings" data-i18n="estate.hero.cta1">See the listings</a>
+              <a class="d-cta d-cta--line" href="#view" data-i18n="estate.hero.cta2">Book a viewing</a>
+            </div>
+          </div>
+          <div class="d-card">
+            <div class="estate-stat" style="margin-block-end: 16px">
+              <strong>3</strong>
+              <span data-i18n="estate.stat.1">listings in this demo</span>
+            </div>
+            <div class="d-row"><span data-i18n="estate.stat.2.k">Areas covered</span><span data-i18n="estate.stat.2.v">Fifth Settlement, Rehab, Madinaty</span></div>
+            <div class="d-row"><span data-i18n="estate.stat.3.k">Viewings</span><span data-i18n="estate.stat.3.v">Same week</span></div>
+            <div class="d-row"><span data-i18n="estate.stat.4.k">Languages</span><span data-i18n="estate.stat.4.v">Arabic · English</span></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="d-section" id="listings">
+        <div class="d-wrap">
+          <div class="d-section__head">
+            <p class="d-kicker" data-i18n="estate.list.kicker">Listings</p>
+            <h2 data-i18n="estate.list.title">Three flats, all the numbers</h2>
+          </div>
+
+          <div class="estate-chips" role="list">
+            <span data-on="1" data-i18n="estate.chip.all">All</span>
+            <span data-i18n="estate.chip.2">2 bedrooms</span>
+            <span data-i18n="estate.chip.3">3 bedrooms</span>
+            <span data-i18n="estate.chip.villa">Villas</span>
+            <span data-i18n="estate.chip.pay">Payment plans</span>
+          </div>
+
+          <div class="d-grid d-grid--3">
+            <article class="estate-listing">
+              <div class="estate-listing__art" aria-hidden="true">
+                <svg viewBox="0 0 320 220" role="presentation">
+                  <rect width="320" height="220" fill="#f0e7de" />
+                  <rect x="30" y="52" width="94" height="168" fill="#b4552d" />
+                  <rect x="140" y="88" width="76" height="132" fill="#3d2b24" />
+                  <rect x="230" y="120" width="64" height="100" fill="#b4552d" opacity=".45" />
+                  <g fill="#f0e7de">
+                    <rect x="44" y="66" width="16" height="20" /><rect x="72" y="66" width="16" height="20" />
+                    <rect x="100" y="66" width="16" height="20" /><rect x="44" y="98" width="16" height="20" />
+                    <rect x="72" y="98" width="16" height="20" /><rect x="100" y="98" width="16" height="20" />
+                  </g>
+                </svg>
+              </div>
+              <div class="estate-listing__body">
+                <h3 data-i18n="estate.l1.t">2-bedroom, 108 m²</h3>
+                <p class="estate-listing__where" data-i18n="estate.l1.where">Fifth Settlement, near Point 90</p>
+                <div class="estate-specs">
+                  <span data-i18n="estate.l1.s1">2 beds</span>
+                  <span data-i18n="estate.l1.s2">2 baths</span>
+                  <span data-i18n="estate.l1.s3">3rd floor</span>
+                  <span data-i18n="estate.l1.s4">Ready</span>
+                </div>
+                <div class="estate-price">
+                  4,150,000 EGP
+                  <small data-i18n="estate.l1.plan">10% down, 6 years</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="estate-listing">
+              <div class="estate-listing__art" aria-hidden="true">
+                <svg viewBox="0 0 320 220" role="presentation">
+                  <rect width="320" height="220" fill="#e9e3d6" />
+                  <rect x="36" y="96" width="248" height="124" fill="#3d2b24" opacity=".85" />
+                  <rect x="36" y="96" width="248" height="14" fill="#b4552d" />
+                  <g fill="#faf7f3" opacity=".9">
+                    <rect x="58" y="128" width="34" height="42" /><rect x="112" y="128" width="34" height="42" />
+                    <rect x="166" y="128" width="34" height="42" /><rect x="220" y="128" width="34" height="42" />
+                  </g>
+                  <path d="M20 96h280l-40-34H60z" fill="#b4552d" opacity=".55" />
+                </svg>
+              </div>
+              <div class="estate-listing__body">
+                <h3 data-i18n="estate.l2.t">3-bedroom, 152 m²</h3>
+                <p class="estate-listing__where" data-i18n="estate.l2.where">Rehab City, gate 9</p>
+                <div class="estate-specs">
+                  <span data-i18n="estate.l2.s1">3 beds</span>
+                  <span data-i18n="estate.l2.s2">2 baths</span>
+                  <span data-i18n="estate.l2.s3">Ground, garden</span>
+                  <span data-i18n="estate.l2.s4">Ready</span>
+                </div>
+                <div class="estate-price">
+                  6,400,000 EGP
+                  <small data-i18n="estate.l2.plan">20% down, 4 years</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="estate-listing">
+              <div class="estate-listing__art" aria-hidden="true">
+                <svg viewBox="0 0 320 220" role="presentation">
+                  <rect width="320" height="220" fill="#dfe6df" />
+                  <rect x="52" y="70" width="216" height="150" fill="#b4552d" opacity=".75" />
+                  <rect x="52" y="70" width="216" height="18" fill="#3d2b24" />
+                  <rect x="120" y="150" width="80" height="70" fill="#faf7f3" />
+                  <g fill="#faf7f3" opacity=".85">
+                    <rect x="72" y="106" width="30" height="30" /><rect x="132" y="106" width="30" height="30" />
+                    <rect x="192" y="106" width="30" height="30" />
+                  </g>
+                </svg>
+              </div>
+              <div class="estate-listing__body">
+                <h3 data-i18n="estate.l3.t">Duplex, 240 m²</h3>
+                <p class="estate-listing__where" data-i18n="estate.l3.where">Madinaty, B10</p>
+                <div class="estate-specs">
+                  <span data-i18n="estate.l3.s1">4 beds</span>
+                  <span data-i18n="estate.l3.s2">3 baths</span>
+                  <span data-i18n="estate.l3.s3">Private roof</span>
+                  <span data-i18n="estate.l3.s4">Off-plan</span>
+                </div>
+                <div class="estate-price">
+                  9,900,000 EGP
+                  <small data-i18n="estate.l3.plan">10% down, 8 years</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p class="d-lede" style="margin-block-start: 16px; font-size: 14px" data-i18n="estate.list.note">
+            Invented listings for the demo. In a real site each flat gets its own page, with
+            photos, a map and the agent's name.
+          </p>
+        </div>
+      </section>
+
+      <section class="d-section" id="areas">
+        <div class="d-wrap">
+          <div class="d-section__head">
+            <p class="d-kicker" data-i18n="estate.areas.kicker">Areas</p>
+            <h2 data-i18n="estate.areas.title">Where we work</h2>
+          </div>
+          <div class="d-grid d-grid--3">
+            <article class="d-card">
+              <h3 data-i18n="estate.a1.t">Fifth Settlement</h3>
+              <p data-i18n="estate.a1.d">
+                Apartments and penthouses, mostly ready to move, close to the international
+                schools.
+              </p>
+            </article>
+            <article class="d-card">
+              <h3 data-i18n="estate.a2.t">Rehab City</h3>
+              <p data-i18n="estate.a2.d">
+                Family flats with gardens, gated, quiet streets, and a long resale market.
+              </p>
+            </article>
+            <article class="d-card">
+              <h3 data-i18n="estate.a3.t">Madinaty</h3>
+              <p data-i18n="estate.a3.d">
+                Newer buildings and duplexes, often off-plan with a payment plan.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="d-section" id="view">
+        <div class="d-wrap">
+          <div class="d-section__head">
+            <p class="d-kicker" data-i18n="estate.view.kicker">Viewing</p>
+            <h2 data-i18n="estate.view.title">Pick a flat, pick a time</h2>
+          </div>
+          <form class="d-form" data-demo novalidate>
+            <label>
+              <span data-i18n="estate.form.name">Name</span>
+              <input type="text" name="name" autocomplete="name" data-i18n-attr="placeholder:estate.form.name.ph" placeholder="Your name" />
+            </label>
+            <label>
+              <span data-i18n="estate.form.phone">Phone or WhatsApp</span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" data-i18n-attr="placeholder:estate.form.phone.ph" placeholder="01X XXXX XXXX" />
+            </label>
+            <label>
+              <span data-i18n="estate.form.which">Which flat</span>
+              <select name="listing">
+                <option data-i18n="estate.l1.t">2-bedroom, 108 m²</option>
+                <option data-i18n="estate.l2.t">3-bedroom, 152 m²</option>
+                <option data-i18n="estate.l3.t">Duplex, 240 m²</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="estate.form.when">Preferred day</span>
+              <input type="date" name="day" />
+            </label>
+            <button type="submit" data-i18n="estate.form.send">Request the viewing</button>
+            <p class="form__note" hidden></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="d-foot">
+      <div class="d-wrap d-foot" style="border: 0; padding-inline: 0">
+        <span data-i18n="estate.foot.concept">Concept demo by mo. This agency is invented.</span>
+        <a href="../index.html" data-i18n="bar.back">Back to portfolio</a>
+      </div>
+    </footer>
+
+    <script src="../assets/i18n.js"></script>
+    <script src="../assets/site.js"></script>
+  </body>
+</html>
