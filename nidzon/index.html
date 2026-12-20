@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>نيدزون · قائمة الأسعار — صفحة مثال</title>
+<style>
+  :root{--brand:#0f6b4f;--brand-dark:#0b4f3b;--soft:#eaf4f0;--ink:#12232b;--muted:#5b7178;--line:#dbe7e2;--ok:#0f8a5f;--bg:#f7faf9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.6}
+  .demo-note{background:#fff8e1;color:#7a5b00;font-size:12px;text-align:center;padding:7px 14px;border-bottom:1px solid #f0e0a8}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px}
+  .mark{width:42px;height:42px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+  .logo h1{font-size:19px;margin:0}
+  .logo p{margin:0;font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .cats{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 14px;font-size:12px;color:var(--muted)}
+  .cats span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+  main{max-width:980px;margin:0 auto;padding:24px 18px 120px}
+  h2{font-size:18px;margin:0 0 6px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 18px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  th,td{padding:13px 12px;text-align:right;font-size:14px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{background:var(--soft);font-size:12px;color:#28423a;font-weight:700}
+  tr:last-child td{border-bottom:0}
+  .name{font-weight:600}
+  .sub{display:block;color:var(--muted);font-size:12px;font-weight:400}
+  .price{font-weight:700;white-space:nowrap}
+  .ex{display:block;color:var(--muted);font-size:11px;font-weight:400}
+  .add{border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;font-size:13px}
+  .add.on{background:var(--brand);color:#fff}
+  .basket{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(18,35,43,.08)}
+  .basket .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px}
+  .basket b{font-size:15px}
+  .basket small{display:block;color:var(--muted);font-size:12px}
+  .go{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}
+  .go:disabled{background:#b9cbc5;cursor:not-allowed}
+  .ok{max-width:980px;margin:0 auto;padding:0 18px}
+  .okbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center;margin-top:18px}
+  .tick{width:52px;height:52px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:26px;margin:0 auto 12px}
+  .okbox h2{font-size:19px;margin-bottom:6px}
+  .ref{font-family:ui-monospace,Menlo,monospace;border:1px dashed #9dc3b6;border-radius:10px;padding:8px 14px;display:inline-block;margin:10px 0}
+  .foot{max-width:980px;margin:26px auto 0;padding:0 18px 120px;color:var(--muted);font-size:12px;text-align:center}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="demo-note">صفحة مثال — قائمة أسعار توضيحية بُنيت لعرض الشكل. ليست متجر نيدزون، والأسعار المعروضة أمثلة للعرض فقط.</div>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">
+        <div class="mark">ن</div>
+        <div>
+          <h1>نيدزون</h1>
+          <p>تسوّق بذكاء · NIDZON</p>
+        </div>
+      </div>
+      <div style="font-size:13px;color:#5b7178">قائمة الأسعار · تحديث اليوم</div>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</header>
+
+<main>
+  <h2>قائمة الأسعار</h2>
+  <p class="hint">كل صنف بسعره ظاهر أمامه، وأمام كل سطر زر لإضافته إلى الطلب. المجموع يتحدث أسفل الصفحة.</p>
+  <table>
+    <thead>
+      <tr><th>الصنف</th><th>القسم</th><th>السعر</th><th></th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+
+<div class="basket">
+  <div class="wrap">
+    <div>
+      <b id="total">0 ر.س</b>
+      <small id="count">لم تُضف أي صنف بعد</small>
+    </div>
+    <button class="go" id="go" disabled>أرسل الطلب</button>
+  </div>
+</div>
+
+<div class="ok hide" id="okwrap">
+  <div class="okbox">
+    <div class="tick">✓</div>
+    <h2>تم استلام طلبك</h2>
+    <p class="hint">هذه صفحة مثال: الطلب لم يُرسل إلى أي جهة.</p>
+    <div class="ref" id="ref">—</div>
+    <div id="summary" style="font-size:13px;color:#28423a"></div>
+  </div>
+</div>
+
+<div class="foot">
+  نيدزون · قائمة أسعار توضيحية · صفحة مثال لم تُنشر من نيدزون.<br>
+  الأسعار والأصناف أمثلة للعرض فقط.
+</div>
+
+<script>
+const CATS = ['الهواتف وملحقاتها','إلكترونيات','المنزل والمطبخ','الساعات والنظارات','الإكسسوارات والمجوهرات','الصحة والجمال','الأزياء والملابس','الأحذية والحقائب','الألعاب والأطفال','العروض'];
+document.getElementById('cats').innerHTML = CATS.map(c=>'<span>'+c+'</span>').join('');
+
+const ROWS = [
+  {name:'غطاء هاتف من السيليكون السائل لآيفون', cat:'الهواتف وملحقاتها', price:39},
+  {name:'نظارات شمسية مربعة للنساء والرجال', cat:'الساعات والنظارات', price:59},
+  {name:'سماعات لاسلكية داخل الأذن', cat:'إلكترونيات', price:129},
+  {name:'ساعة ذكية رياضية بشاشة ملونة', cat:'الساعات والنظارات', price:189},
+  {name:'طقم أدوات مطبخ ستانلس', cat:'المنزل والمطبخ', price:95},
+  {name:'حقيبة ظهر عملية مقاومة للماء', cat:'الأحذية والحقائب', price:79}
+];
+
+let basket = {};
+const rows = document.getElementById('rows');
+ROWS.forEach((r,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML = '<td><span class="name">'+r.name+'</span></td>'+
+                 '<td style="color:#5b7178;font-size:13px">'+r.cat+'</td>'+
+                 '<td><span class="price">'+r.price+' ر.س</span><span class="ex">سعر مثال</span></td>'+
+                 '<td><button class="add" data-i="'+i+'">أضف للطلب</button></td>';
+  rows.appendChild(tr);
+});
+
+function render(){
+  const items = Object.keys(basket);
+  let total=0, n=0;
+  items.forEach(k=>{ total += ROWS[k].price*basket[k]; n += basket[k]; });
+  document.getElementById('total').textContent = total + ' ر.س';
+  document.getElementById('count').textContent = n? (n+' صنف في الطلب') : 'لم تُضف أي صنف بعد';
+  document.getElementById('go').disabled = n===0;
+  document.querySelectorAll('.add').forEach(b=>{
+    const i=b.getAttribute('data-i');
+    const on = !!basket[i];
+    b.classList.toggle('on', on);
+    b.textContent = on ? 'في الطلب ✓' : 'أضف للطلب';
+  });
+}
+
+rows.addEventListener('click', e=>{
+  const b=e.target.closest('.add'); if(!b) return;
+  const i=b.getAttribute('data-i');
+  if(basket[i]) delete basket[i]; else basket[i]=1;
+  render();
+});
+
+document.getElementById('go').onclick=()=>{
+  const items=Object.keys(basket);
+  let total=0; const lines=[];
+  items.forEach(k=>{ total+=ROWS[k].price*basket[k]; lines.push(ROWS[k].name+' — '+ROWS[k].price+' ر.س'); });
+  document.getElementById('ref').textContent='NZ-'+Math.floor(1000+Math.random()*9000);
+  document.getElementById('summary').innerHTML = lines.join('<br>')+'<br><b>المجموع: '+total+' ر.س</b>';
+  document.getElementById('okwrap').classList.remove('hide');
+  document.querySelector('.basket').classList.add('hide');
+  window.scrollTo({top:document.getElementById('okwrap').offsetTop,behavior:'smooth'});
+};
+render();
+</script>
+</body>
+</html>
