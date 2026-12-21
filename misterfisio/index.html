@@ -106,7 +106,7 @@
 
   <section class="card hide" id="p3">
     <h2>Tus datos</h2>
-    <p class="hint">Con esto te enviamos la confirmación y el recordatorio.</p>
+    <p class="hint">Con esto <b>enviaríamos</b> la confirmación y el recordatorio. En esta demostración no se envía nada.</p>
     <div class="row">
       <div><label for="name">Nombre</label><input id="name" placeholder="Nombre y apellido" autocomplete="name"></div>
       <div><label for="phone">Teléfono</label><input id="phone" placeholder="+56 9 ..." inputmode="tel" autocomplete="tel"></div>
@@ -120,8 +120,8 @@
 
   <section class="card ok-card hide" id="p4">
     <div class="tick">✓</div>
-    <h2>Hora confirmada</h2>
-    <p class="hint">Te enviamos la confirmación por correo. Si necesitas cambiarla, responde a ese correo.</p>
+    <h2>Así se vería la confirmación</h2>
+    <p class="hint">Esta es una demostración: <b>no se creó ninguna cita, no se envió ningún correo y nada quedó reservado</b> con Mister Fisio. El código de abajo solo muestra cómo funcionaría la confirmación.</p>
     <div class="ref" id="ref">—</div>
     <div class="summary" id="sum2" style="text-align:left"></div>
     <button class="btn ghost" id="again">Agendar otra hora</button>
@@ -247,7 +247,7 @@ document.getElementById('confirm').onclick=()=>{
     '<b>'+fmtDate(state.date)+'</b> a las <b>'+state.time+'</b> hrs<br>'+
     'Los Fresnos 312, Valdivia<br>'+
     'A nombre de <b>'+name.value.trim()+'</b>'+(document.getElementById('phone').value?' · '+document.getElementById('phone').value:'')+'<br>'+
-    'Confirmación a '+mail.value.trim();
+    'Se enviaría la confirmación a '+mail.value.trim()+' (demostración: no se envía nada)';
   go(4);
 };
 
