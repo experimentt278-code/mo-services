@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>سيرا بريدج للشحن والخدمات اللوجستية — تتبّع الشحنة (نسخة تجريبية)</title>
+<style>
+  :root{--brand:#0b4f6c;--brand-dark:#083a50;--soft:#e8f2f6;--ink:#12232b;--muted:#5b7178;--line:#d8e5e9;--ok:#0f8a5f;--bg:#f6fafb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif;line-height:1.6}
+  .demo-note{background:#fff8e1;color:#7a5b00;font-size:12.5px;text-align:center;padding:8px 14px;border-bottom:1px solid #f0e0a8}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  .brand{display:flex;align-items:center;gap:14px;padding:16px 0}
+  .mark{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}
+  .brand h1{font-size:19px;margin:0}
+  .brand p{margin:2px 0 0;font-size:11px;letter-spacing:.1em;color:var(--brand);font-weight:700}
+  main{max-width:880px;margin:0 auto;padding:26px 18px 60px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+  h2{font-size:18px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .search{display:flex;gap:10px;flex-wrap:wrap}
+  input{flex:1 1 260px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+  input:focus{outline:none;border-color:var(--brand)}
+  .btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:13px 24px;font:inherit;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--brand-dark)}
+  .err{color:#b3261e;font-size:13px;margin-top:10px;display:none}
+  .ship{display:none}
+  .ship.on{display:block}
+  .top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+  .top b{font-size:16px}
+  .tag{background:var(--soft);color:var(--brand);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+  .grid div small{display:block;color:var(--muted);font-size:11.5px}
+  .grid div span{font-weight:700;font-size:14px}
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{position:relative;padding:0 34px 22px 0;border-right:2px solid var(--line);margin-right:9px}
+  .tl li:last-child{border-color:transparent;padding-bottom:0}
+  .tl li:before{content:"";position:absolute;right:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--line)}
+  .tl li.done:before{background:var(--ok);border-color:var(--ok)}
+  .tl li.now:before{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 4px var(--soft)}
+  .tl strong{display:block;font-size:14px}
+  .tl small{color:var(--muted);font-size:12px}
+  .cta{margin-top:6px;font-size:13.5px;color:var(--muted)}
+  .cta a{color:var(--brand);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="demo-note">نسخة تجريبية أعدّها استوديو تصميم مستقل — ليست صفحة رسمية لشركة سيرا بريدج، والبيانات المعروضة مثال.</div>
+<header><div class="wrap"><div class="brand">
+  <div class="mark">SB</div>
+  <div><h1>سيرا بريدج للشحن والخدمات اللوجستية</h1><p>تتبّع الشحنة</p></div>
+</div></div></header>
+<main>
+  <section class="card">
+    <h2>أين شحنتي؟</h2>
+    <p class="hint">أدخل رقم الشحنة أو رقم بوليصة الشحن لمعرفة موقعها وحالتها. جرّب في هذه النسخة: <b>SB-1024</b></p>
+    <form id="f" class="search" onsubmit="return go(event)">
+      <input id="q" placeholder="رقم الشحنة أو رقم البوليصة" autocomplete="off">
+      <button class="btn" type="submit">تتبّع الشحنة</button>
+    </form>
+    <div class="err" id="e">لم نجد شحنة بهذا الرقم. تأكّد من الرقم وحاول مرة أخرى.</div>
+  </section>
+
+  <section class="card ship" id="s">
+    <div class="top">
+      <div><small style="color:var(--muted);font-size:11.5px">رقم الشحنة</small><br><b id="no">SB-1024</b></div>
+      <div class="tag" id="st">في التخليص الجمركي</div>
+    </div>
+    <div class="grid">
+      <div><small>من</small><span>عدن، اليمن</span></div>
+      <div><small>إلى</small><span>جدة، السعودية</span></div>
+      <div><small>نوع الشحن</small><span>بحري — FCL</span></div>
+      <div><small>الوصول المتوقع</small><span>28 ديسمبر 2026</span></div>
+    </div>
+    <ul class="tl">
+      <li class="done"><strong>تم استلام الشحنة</strong><small>19 ديسمبر، 09:40 — مستودع عدن</small></li>
+      <li class="done"><strong>غادرت ميناء عدن</strong><small>20 ديسمبر، 18:15</small></li>
+      <li class="done"><strong>وصلت ميناء جدة</strong><small>24 ديسمبر، 06:30</small></li>
+      <li class="now"><strong>قيد التخليص الجمركي</strong><small>تحديث اليوم، 11:20 — بانتظار إفراج الجمارك</small></li>
+      <li><strong>تسليم للعنوان</strong><small>متوقع 28 ديسمبر</small></li>
+    </ul>
+    <p class="cta">لديك استفسار عن هذه الشحنة؟ <a href="#f">تواصل مع فريق العمليات</a> أو اتصل على 784500370.</p>
+  </section>
+</main>
+<script>
+function go(ev){
+  ev.preventDefault();
+  var q=(document.getElementById('q').value||'').trim().toUpperCase();
+  var ok=/^(SB-)?1024$/.test(q);
+  document.getElementById('e').style.display = ok?'none':'block';
+  document.getElementById('s').classList.toggle('on', ok);
+  if(ok){document.getElementById('no').textContent='SB-1024';document.getElementById('s').scrollIntoView({behavior:'smooth',block:'start'});}
+  return false;
+}
+</script>
+</body>
+</html>
