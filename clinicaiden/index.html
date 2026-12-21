@@ -104,7 +104,7 @@
 
   <section class="card hide" id="p3">
     <h2>Tus datos</h2>
-    <p class="hint">Con esto te enviamos la confirmación y el recordatorio.</p>
+    <p class="hint">Con esto <b>enviaríamos</b> la confirmación y el recordatorio. En esta demostración no se envía nada.</p>
     <div class="row">
       <div><label for="name">Nombre</label><input id="name" placeholder="Nombre y apellido" autocomplete="name"></div>
       <div><label for="phone">Teléfono</label><input id="phone" placeholder="81 ..." inputmode="tel" autocomplete="tel"></div>
@@ -118,8 +118,8 @@
 
   <section class="card ok-card hide" id="p4">
     <div class="tick">✓</div>
-    <h2>Hora confirmada</h2>
-    <p class="hint">Te enviamos la confirmación por correo. Si necesitas cambiarla, responde a ese correo.</p>
+    <h2>Así se vería la confirmación</h2>
+    <p class="hint">Esta es una demostración: <b>no se creó ninguna cita, no se envió ningún correo y nada quedó reservado</b> con Clínica IDEN. El código de abajo solo muestra cómo funcionaría la confirmación.</p>
     <div class="ref" id="ref">—</div>
     <div class="summary" id="sum2" style="text-align:left"></div>
     <button class="btn ghost" id="again">Agendar otra hora</button>
@@ -187,7 +187,7 @@ document.getElementById('confirm').onclick=()=>{
   name.style.borderColor=''; mail.style.borderColor='';
   const ref='IDN-'+String(Math.floor(1000+Math.random()*9000));
   document.getElementById('ref').textContent=ref;
-  document.getElementById('sum2').innerHTML='<b>'+state.service.name+'</b><br><b>'+fmtDate(state.date)+'</b> a las <b>'+state.time+'</b> hrs<br>Edificio DELTA, Calle de la Clínica 2520, Col. Sertoma, Monterrey<br>A nombre de <b>'+name.value.trim()+'</b>'+(document.getElementById('phone').value?' · '+document.getElementById('phone').value:'')+'<br>Confirmación a '+mail.value.trim();
+  document.getElementById('sum2').innerHTML='<b>'+state.service.name+'</b><br><b>'+fmtDate(state.date)+'</b> a las <b>'+state.time+'</b> hrs<br>Edificio DELTA, Calle de la Clínica 2520, Col. Sertoma, Monterrey<br>A nombre de <b>'+name.value.trim()+'</b>'+(document.getElementById('phone').value?' · '+document.getElementById('phone').value:'')+'<br>Se enviaría la confirmación a '+mail.value.trim()+' <b>(demostración: no se envía nada)</b>';
   go(4);
 };
 document.getElementById('again').onclick=()=>{
