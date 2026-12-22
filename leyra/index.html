@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leyra Logística · Nuestras unidades y cotización — vista previa</title>
+<style>
+  :root{--brand:#123A5A;--brand-dark:#0C2A42;--soft:#eaf1f6;--ink:#12232b;--muted:#5b7178;--line:#dbe4ea;--ok:#0f8a5f;--bg:#f6f9fb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;line-height:1.55}
+  .demo-note{background:#fff8e1;color:#7a5b00;font-size:12.5px;text-align:center;padding:8px 14px;border-bottom:1px solid #f0e0a8}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .wrap{max-width:940px;margin:0 auto;padding:0 18px}
+  .topbar{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;padding:10px 0;font-size:12.5px;color:var(--muted)}
+  .brand{display:flex;align-items:center;gap:14px;padding:14px 0 18px}
+  .mark{width:44px;height:44px;border-radius:12px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:800}
+  .brand h1{font-size:20px;margin:0}
+  .brand p{margin:2px 0 0;font-size:11px;letter-spacing:.12em;color:var(--brand);font-weight:700}
+  main{max-width:940px;margin:0 auto;padding:26px 18px 60px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+  h2{font-size:18px;margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .unit{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+  .unit h3{font-size:15px;margin:0 0 4px}
+  .unit p{margin:0;color:var(--muted);font-size:13px}
+  .unit .cap{display:inline-block;margin-top:10px;background:var(--soft);color:var(--brand);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px;color:#2b444c}
+  input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+  .btn{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:13px 24px;font:inherit;font-weight:700;cursor:pointer;margin-top:18px}
+  .btn:hover{background:var(--brand-dark)}
+  .ok-card{display:none}
+  .ok-card.on{display:block}
+  .tick{width:52px;height:52px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:26px;margin:0 auto 10px}
+  .ref{font:700 20px/1 ui-monospace,monospace;letter-spacing:.14em;background:var(--soft);border:1px dashed var(--brand);border-radius:10px;padding:12px 18px;display:inline-block;margin:10px 0 16px}
+  .sum{background:#f7fafb;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;text-align:left}
+  footer{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="demo-note">Vista previa de demostración — página de ejemplo construida para mostrar el flujo de cotización. No es el sitio en vivo de Leyra Logística.</div>
+<header><div class="wrap">
+  <div class="topbar"><span>+19 años de experiencia</span><span>Monitoreo satelital 24/7</span><span>331 610 8103</span></div>
+  <div class="brand"><div class="mark">LL</div><div><h1>Leyra Logística</h1><p>TRANSPORTE DE CARGA FEDERAL</p></div></div>
+</div></header>
+<main>
+  <section class="card">
+    <h2>Nuestras unidades</h2>
+    <p class="hint">Las unidades con las que opera la empresa, y lo que cada una carga.</p>
+    <div class="units">
+      <div class="unit"><h3>Carga especializada</h3><p>Acero, mármol, madera, estructura y material de construcción.</p><span class="cap">Resguardo y entrega</span></div>
+      <div class="unit"><h3>Tractocamiones en plataforma</h3><p>Traslados federales de carga pesada y sobredimensionada.</p><span class="cap">Hasta 56 ton</span></div>
+      <div class="unit"><h3>Carga voluminosa</h3><p>Material de gran tamaño que no cabe en una caja seca.</p><span class="cap">Monitoreo 24/7</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="cotiza">
+    <h2>Cotiza tu carga</h2>
+    <p class="hint">Origen, destino y qué se transporta: con eso se prepara la cotización. En esta demostración no se envía nada.</p>
+    <form id="q" onsubmit="return send(event)">
+      <div class="row">
+        <div><label for="name">Nombre</label><input id="name" placeholder="Nombre y apellido"></div>
+        <div><label for="mail">Correo</label><input id="mail" type="email" placeholder="tucorreo@ejemplo.com"></div>
+      </div>
+      <div class="row">
+        <div><label for="from">Origen</label><input id="from" placeholder="Ciudad de origen"></div>
+        <div><label for="to">Destino</label><input id="to" placeholder="Ciudad de destino"></div>
+      </div>
+      <div class="row">
+        <div><label for="cargo">Tipo de carga</label>
+          <select id="cargo">
+            <option>Acero</option><option>Mármol</option><option>Madera</option>
+            <option>Estructura</option><option>Material de construcción</option><option>Carga voluminosa</option>
+          </select>
+        </div>
+        <div><label for="weight">Peso aproximado (ton)</label><input id="weight" inputmode="decimal" placeholder="Ej. 32"></div>
+      </div>
+      <button class="btn" type="submit">Preparar cotización</button>
+    </form>
+  </section>
+
+  <section class="card ok-card" id="ok">
+    <div class="tick">✓</div>
+    <h2>Así se vería la cotización</h2>
+    <p class="hint">Esta es una demostración: <b>no se envió ninguna solicitud, no se creó ninguna cotización y nada quedó comprometido</b> con Leyra Logística. El folio de abajo solo muestra cómo funcionaría.</p>
+    <div class="ref" id="ref">—</div>
+    <div class="sum" id="sum"></div>
+    <button class="btn" type="button" onclick="reset()">Cotizar otra carga</button>
+  </section>
+
+  <footer>
+    Leyra Logística · TRANSPORTE DE CARGA FEDERAL · contacto@leyralogistica.com.mx · 331 610 8103<br>
+    Vista previa de demostración, no publicada por Leyra Logística.
+  </footer>
+</main>
+<script>
+function fmt(){
+  var f=document.getElementById('from').value.trim(), t=document.getElementById('to').value.trim();
+  return (f||'—')+' → '+(t||'—');
+}
+function send(ev){
+  ev.preventDefault();
+  var n=document.getElementById('name').value.trim(), m=document.getElementById('mail').value.trim();
+  if(!n||!m){alert('Nombre y correo son necesarios para la demostración.');return false;}
+  var code='LYR-'+Math.floor(1000+Math.random()*9000);
+  document.getElementById('ref').textContent=code;
+  document.getElementById('sum').innerHTML='<b>'+document.getElementById('cargo').value+'</b><br>'+fmt()+'<br>'+
+    (document.getElementById('weight').value?'Peso aproximado: '+document.getElementById('weight').value+' ton<br>':'')+
+    'A nombre de <b>'+n+'</b><br>Se enviaría la cotización a '+m+' <b>(demostración: no se envía nada)</b>';
+  document.getElementById('q').style.display='none';
+  document.getElementById('ok').classList.add('on');
+  document.getElementById('ok').scrollIntoView({behavior:'smooth',block:'start'});
+  return false;
+}
+function reset(){
+  document.getElementById('q').reset();
+  document.getElementById('q').style.display='';
+  document.getElementById('ok').classList.remove('on');
+  document.getElementById('cotiza').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
